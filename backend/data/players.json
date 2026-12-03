@@ -1,0 +1,8 @@
+[
+  { "id": "p1", "firstName": "Marko", "lastName": "Petrović", "number": 1, "position": "goalkeeper", "status": "available" },
+  { "id": "p2", "firstName": "Luka", "lastName": "Jovanović", "number": 4, "position": "defender", "status": "available" },
+  { "id": "p3", "firstName": "Nikola", "lastName": "Ilić", "number": 5, "position": "defender", "status": "injured" },
+  { "id": "p4", "firstName": "Stefan", "lastName": "Kovač", "number": 8, "position": "midfielder", "status": "available" },
+  { "id": "p5", "firstName": "Filip", "lastName": "Marić", "number": 10, "position": "midfielder", "status": "absent" },
+  { "id": "p6", "firstName": "Ivan", "lastName": "Nikolić", "number": 9, "position": "forward", "status": "available" }
+]

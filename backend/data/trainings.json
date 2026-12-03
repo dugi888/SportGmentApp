@@ -1,0 +1,6 @@
+[
+  { "id": "t1", "title": "Recovery session", "type": "recovery", "location": "Training ground", "startsAt": "2026-12-07T09:00:00Z", "durationMinutes": 60 },
+  { "id": "t2", "title": "Tactical training", "type": "tactical", "location": "Training ground", "startsAt": "2026-12-08T10:00:00Z", "durationMinutes": 90 },
+  { "id": "t3", "title": "Video analysis", "type": "video", "location": "Meeting room", "startsAt": "2026-12-09T11:00:00Z", "durationMinutes": 45 },
+  { "id": "t4", "title": "Set pieces", "type": "tactical", "location": "Training ground", "startsAt": "2026-12-10T10:00:00Z", "durationMinutes": 75 }
+]

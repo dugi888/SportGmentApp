@@ -1,0 +1,23 @@
+[
+  {
+    "id": "n1",
+    "title": "Season preparations begin",
+    "summary": "The squad returned to training ahead of the new season with a full week of fitness testing.",
+    "category": "article",
+    "publishedAt": "2026-12-01T10:00:00Z"
+  },
+  {
+    "id": "n2",
+    "title": "Coach interview: our goals this year",
+    "summary": "The head coach talks about tactics, young players and expectations for the season.",
+    "category": "interview",
+    "publishedAt": "2026-12-02T15:30:00Z"
+  },
+  {
+    "id": "n3",
+    "title": "Match report: 2-1 win at home",
+    "summary": "A late goal secured three points in front of a full stadium.",
+    "category": "match-report",
+    "publishedAt": "2026-12-03T20:45:00Z"
+  }
+]
