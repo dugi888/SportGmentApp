@@ -1,0 +1,16 @@
+{
+  "name": "sportgment",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @sportgment/web dev",
+    "build": "pnpm --filter @sportgment/web build",
+    "start": "pnpm --filter @sportgment/web start",
+    "lint": "pnpm --filter @sportgment/web lint",
+    "typecheck": "pnpm -r --if-present typecheck"
+  }
+}
