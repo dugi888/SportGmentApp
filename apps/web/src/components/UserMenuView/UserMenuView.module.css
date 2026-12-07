@@ -1,0 +1,22 @@
+.root {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  z-index: 20;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* Small screens: the initials are enough. */
+@media (max-width: 479.98px) {
+  .name {
+    display: none;
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "u-admin",
+    "email": "admin@sportgment.test",
+    "displayName": "Ana Admin",
+    "roles": [
+      "fan",
+      "admin"
+    ],
+    "emailConfirmed": true,
+    "passwordHash": "scrypt$16384$8$1$nVOjNv6NsLDhABFIJoYGxw==$hn2tOB0Y7yhRAEaQBgBarWHv0OAZ3Ou2i9mD52Lzm7rvi4VaPyIqiQ7IURA/qz+7UjwVgNOm8JMSg50jTL5Igg=="
+  },
+  {
+    "id": "u-staff",
+    "email": "staff@sportgment.test",
+    "displayName": "Sven Staff",
+    "roles": [
+      "fan",
+      "staff"
+    ],
+    "emailConfirmed": true,
+    "passwordHash": "scrypt$16384$8$1$uQe+967FSGlIU2B8fE4Dhw==$3Ka85cHFmEGAHbihKXYZGmQgLXgUfC13/kCXPQ9jp4nAhvQYLmSPIBevrrNhan4t99rG2V583gdgGs/i14OV6g=="
+  },
+  {
+    "id": "u-coach",
+    "email": "coach@sportgment.test",
+    "displayName": "Carla Coach",
+    "roles": [
+      "fan",
+      "coach"
+    ],
+    "emailConfirmed": true,
+    "passwordHash": "scrypt$16384$8$1$Gxsp8sbQIvO869E3uIGmZw==$F1PNRNkG8Khhy9lgrgZWZ4Uj8mell/4ZGYje8dCn4kHKBQvXly5kzF0w/apYw6315RhH5P2B5wZ6Ee3DL3aL0A=="
+  },
+  {
+    "id": "u-player",
+    "email": "player@sportgment.test",
+    "displayName": "Pavle Player",
+    "roles": [
+      "fan",
+      "player"
+    ],
+    "emailConfirmed": true,
+    "passwordHash": "scrypt$16384$8$1$8oDtiacc/PBB83R96hy5Og==$JDSbzkq+cJn11tZk69yMrXaVc6uQHGO5bGJBzHGUD9D3jlkboonpO53zSJQqte46hFbXx6E2l0TXXLYmwTRfdg=="
+  },
+  {
+    "id": "u-captain",
+    "email": "captain@sportgment.test",
+    "displayName": "Kim Captain",
+    "roles": [
+      "fan",
+      "player",
+      "staff"
+    ],
+    "emailConfirmed": true,
+    "passwordHash": "scrypt$16384$8$1$qzuSitfZNrpUfe6TqTRbgQ==$oUpH0HaJKOjUDZvUnaVhwIzcjRbFkU9T6b3NPA227Dic6GcxR+SShexs0PBNedHCG2+RRYOh3PzAEZlIpj5qog=="
+  },
+  {
+    "id": "u-fan",
+    "email": "fan@sportgment.test",
+    "displayName": "Fiona Fan",
+    "roles": [
+      "fan"
+    ],
+    "emailConfirmed": true,
+    "passwordHash": "scrypt$16384$8$1$Ul5IgPm8zl1DsUInTkUyNA==$+1Ew5KEIDCS9axDKIDh0INNcXQJmLfwJa5+mhhyWBhls1NdFbwbm6kupiprfZwVIRlEg9MY2aALrsp+C/f0GAw=="
+  },
+  {
+    "id": "u-unconfirmed",
+    "email": "unconfirmed@sportgment.test",
+    "displayName": "Uma Unconfirmed",
+    "roles": [
+      "fan"
+    ],
+    "emailConfirmed": false,
+    "passwordHash": "scrypt$16384$8$1$PdfwnII3/E0AVoqE2HNKWA==$DqnI6bYT7nRCPzZXT79DWCvnibQm4QYsusjCa8yqgFPDVsSdGI71Efi5D6evoxXP7F08lmRMfXjIl9L6c+R5/g=="
+  }
+]

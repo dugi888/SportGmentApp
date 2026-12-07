@@ -13,9 +13,11 @@
     "@sportgment/backend": "workspace:*",
     "@sportgment/ui": "workspace:*",
     "@tamagui/next-theme": "^3.3.3",
+    "iron-session": "^9.1.1",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tamagui/core": "^3.3.3",
