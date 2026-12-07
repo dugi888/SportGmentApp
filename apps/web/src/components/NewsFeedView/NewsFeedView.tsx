@@ -4,6 +4,7 @@ import type { NewsItem } from '@sportgment/backend'
 import { H1, NewsCard, Paragraph, YStack } from '@sportgment/ui'
 import Link from 'next/link'
 import { newsMeta } from '@/lib/format'
+import styles from './NewsFeedView.module.css'
 
 export function NewsFeedView({ news }: { news: NewsItem[] }) {
   return (
@@ -13,18 +14,19 @@ export function NewsFeedView({ news }: { news: NewsItem[] }) {
         <Paragraph color="color-10">Articles, interviews and match reports from the club.</Paragraph>
       </YStack>
 
-      <YStack gap="4">
+      <div className={styles.grid}>
         {news.map((item) => (
-          <Link key={item.id} href={`/news/${item.id}`} className="sg-link">
+          <Link key={item.id} href={`/news/${item.id}`} className={`sg-link ${styles.item}`}>
             <NewsCard
               meta={newsMeta(item)}
               title={item.title}
               summary={item.summary}
               imageSrc={item.image?.src}
+              orientation="vertical"
             />
           </Link>
         ))}
-      </YStack>
+      </div>
     </YStack>
   )
 }

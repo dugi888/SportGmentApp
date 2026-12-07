@@ -1,0 +1,149 @@
+/*
+ * Structural CSS for AppShell: widths, positions and transitions.
+ * Visuals (colours, borders, text) come from Tamagui inside these wrappers.
+ * State arrives as data-* attributes, so the first paint matches the server HTML.
+ * Breakpoint 767.98px = Tamagui `max-md`.
+ */
+
+.shell {
+  --sidebar-width: clamp(220px, 30vw, 320px);
+  --menu-duration: 250ms;
+  --menu-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ---- Sidebar (desktop: inline, collapses to width 0) ---- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  overflow: hidden;
+  /* Opening: become visible immediately, then grow. */
+  transition:
+    width var(--menu-duration) var(--menu-easing),
+    visibility 0s linear 0s;
+}
+
+.sidebar[data-desktop-open='false'] {
+  width: 0;
+  visibility: hidden;
+  /* Closing: shrink first, hide (untabbable) once the animation ends. */
+  transition:
+    width var(--menu-duration) var(--menu-easing),
+    visibility 0s linear var(--menu-duration);
+}
+
+/* Fixed width, so the content slides out instead of squashing. */
+.panel {
+  width: var(--sidebar-width);
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ---- Content column and top bar ---- */
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    opacity var(--menu-duration) var(--menu-easing),
+    visibility 0s linear 0s;
+}
+
+.brand[data-visible='false'] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity calc(var(--menu-duration) / 2) linear,
+    visibility 0s linear calc(var(--menu-duration) / 2);
+}
+
+.backdrop {
+  display: none;
+}
+
+/* ---- Phones: the sidebar is an off-canvas drawer ---- */
+
+@media (max-width: 767.98px) {
+  .sidebar,
+  .sidebar[data-desktop-open='false'] {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(85vw, 320px);
+    height: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--menu-duration) var(--menu-easing),
+      visibility 0s linear var(--menu-duration);
+  }
+
+  .sidebar[data-drawer-open='true'] {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform var(--menu-duration) var(--menu-easing),
+      visibility 0s linear 0s;
+  }
+
+  .panel {
+    width: 100%;
+  }
+
+  /* The top bar always shows ☰ + app name on phones (the drawer covers it). */
+  .brand,
+  .brand[data-visible='false'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgb(0 0 0 / 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--menu-duration) linear,
+      visibility 0s linear var(--menu-duration);
+  }
+
+  .backdrop[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--menu-duration) linear,
+      visibility 0s linear 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar[data-desktop-open='false'],
+  .sidebar[data-drawer-open='true'],
+  .brand,
+  .brand[data-visible='false'],
+  .backdrop,
+  .backdrop[data-open='true'] {
+    transition: none;
+  }
+}

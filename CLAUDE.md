@@ -53,7 +53,11 @@ Dynamic routes (`[id]`): Partial Prefetching expects `params` to be read inside 
 
 Components: one folder per component, in both `apps/web/src/components/` and `packages/ui/src/`. A folder holds `Name/Name.tsx` plus `Name/index.ts` with a named re-export, so `Name.stories.tsx` and tests can sit next to it later. Import through the folder (`@/components/Name`, or `@sportgment/ui`, whose `src/index.ts` re-exports every folder). Shared components use Tamagui's `Image`, not `next/image`. Static assets live in `apps/web/public/` (news covers: `public/images/news/{id}.svg`).
 
-Layout: the root layout wraps every page in `AppShell` (`apps/web/src/components/`), which has a 30/70 sidebar and the page `<main>`. Pages render only their own content. Add menu entries in `SideNav.tsx`. Wrap Tamagui content in `next/link` with `className="sg-link"`.
+Layout: the root layout wraps every page in `AppShell` (`apps/web/src/components/`), which has a 30/70 sidebar and the page `<main>`. Pages render only their own content. Add menu entries in `SideNav.tsx`.
+- While the menu is open, the ✕ inside it closes it. While it's closed, ☰ plus `APP_NAME` (`src/lib/app.ts`) show at the top-left.
+- Opening and closing animate. Sizes, positions and transitions live in `AppShell/AppShell.module.css`, driven by `data-*` attributes, including the delayed `visibility` that keeps hidden links untabbable and the reduced-motion rule. Tamagui styles only the visuals inside.
+- Responsive layouts inside the content area should depend on the container's width, not the viewport, because the menu changes the available width. Use CSS grid `auto-fill` in a CSS Module, as in `NewsFeedView/NewsFeedView.module.css` (at most 3 columns, at least 260px each).
+- Tamagui wraps `Button` in a `display: contents` theme `<span>`, so in DOM code use `closest()` rather than `parentElement`. Wrap Tamagui content in `next/link` with `className="sg-link"`.
 
 Tamagui components need React context, so files that use them must be Client Components (`'use client'`). `apps/web/src/app/TamaguiProviders.tsx` wraps the app: it injects `config.getCSS()` during SSR via `useServerInsertedHTML` and handles light/dark through `@tamagui/next-theme`. It runs in runtime mode, with no Tamagui compiler.
 

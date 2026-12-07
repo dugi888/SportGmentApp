@@ -2,11 +2,13 @@
 
 import { Button, SizableText, type TamaguiElement, XStack, YStack } from '@sportgment/ui'
 import { usePathname } from 'next/navigation'
-import { type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { SideNav } from '@/components/SideNav'
+import { APP_NAME } from '@/lib/app'
+import styles from './AppShell.module.css'
 
 const SIDEBAR_ID = 'app-sidebar'
-/** Same breakpoint as Tamagui's `max-md:` clause (md = 768px). */
+/** Same breakpoint as Tamagui's `max-md:` clause and AppShell.module.css. */
 const DRAWER_QUERY = '(max-width: 767.98px)'
 
 function subscribeDrawerQuery(onChange: () => void) {
@@ -15,8 +17,8 @@ function subscribeDrawerQuery(onChange: () => void) {
   return () => query.removeEventListener('change', onChange)
 }
 
-/** Where focus goes after the drawer closes. */
-type FocusAfterClose = { to: 'toggle' } | { to: 'heading'; href: string } | null
+/** Where focus goes once the menu has opened or closed. */
+type PendingFocus = { to: 'toggle' } | { to: 'firstLink' } | { to: 'heading'; href: string } | null
 
 function focusPageHeading() {
   const heading = document.querySelector<HTMLElement>('main h1')
@@ -32,11 +34,12 @@ type AppShellProps = {
 
 /**
  * App layout: menu on the left (30%), page on the right (70%).
- * - ≥ md: inline sidebar, collapsible with the top-bar toggle.
- * - < md: the sidebar is a modal drawer (focus moves in, background is inert,
- *   focus returns to the toggle on close).
- * The first paint comes only from CSS media clauses, so it matches the server
- * HTML; the open/closed state is deliberately not persisted (see the plan).
+ * - Open menu: ✕ inside the sidebar closes it.
+ * - Closed menu: ☰ + app name in the top-left corner open it.
+ * - ≥ md the sidebar collapses to width 0; < md it is a modal drawer.
+ * Opening and closing animate (AppShell.module.css). The first paint comes only
+ * from CSS and the default state, so it matches the server HTML; the state is
+ * deliberately not persisted (see the plan).
  */
 export function AppShell({ clubName, children }: AppShellProps) {
   // `false` on the server and during hydration, then the real value.
@@ -45,19 +48,27 @@ export function AppShell({ clubName, children }: AppShellProps) {
     () => window.matchMedia(DRAWER_QUERY).matches,
     () => false,
   )
-  const [collapsed, setCollapsed] = useState(false)
+  const [desktopOpen, setDesktopOpen] = useState(true)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const pathname = usePathname()
 
   const toggleRef = useRef<TamaguiElement>(null)
-  const sidebarRef = useRef<TamaguiElement>(null)
-  const contentRef = useRef<TamaguiElement>(null)
-  const focusAfterClose = useRef<FocusAfterClose>(null)
+  const sidebarRef = useRef<HTMLDivElement>(null)
+  const pendingFocus = useRef<PendingFocus>(null)
 
-  const closeDrawer = useCallback((next: Exclude<FocusAfterClose, null>) => {
-    focusAfterClose.current = next
-    setDrawerOpen(false)
-  }, [])
+  const menuOpen = isDrawer ? drawerOpen : desktopOpen
+
+  const openMenu = () => {
+    pendingFocus.current = { to: 'firstLink' }
+    if (isDrawer) setDrawerOpen(true)
+    else setDesktopOpen(true)
+  }
+
+  const closeMenu = (next: Exclude<PendingFocus, null> = { to: 'toggle' }) => {
+    pendingFocus.current = next
+    if (isDrawer) setDrawerOpen(false)
+    else setDesktopOpen(false)
+  }
 
   // Close the drawer if the viewport grows past the breakpoint.
   useEffect(() => {
@@ -69,102 +80,83 @@ export function AppShell({ clubName, children }: AppShellProps) {
     return () => query.removeEventListener('change', onChange)
   }, [])
 
-  // Modal behaviour of the open drawer.
+  // The drawer is modal: Escape closes it.
   useEffect(() => {
-    const content = contentRef.current as HTMLElement | null
-    if (content) content.inert = drawerOpen
-
-    if (drawerOpen) {
-      const sidebar = sidebarRef.current as HTMLElement | null
-      sidebar?.querySelector<HTMLElement>('a[href]')?.focus()
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === 'Escape') closeDrawer({ to: 'toggle' })
+    if (!drawerOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        pendingFocus.current = { to: 'toggle' }
+        setDrawerOpen(false)
       }
-      document.addEventListener('keydown', onKeyDown)
-      return () => document.removeEventListener('keydown', onKeyDown)
     }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [drawerOpen])
 
-    const next = focusAfterClose.current
-    if (next?.to === 'toggle') {
-      focusAfterClose.current = null
+  // Move focus after the control that had it disappeared (✕ ↔ ☰).
+  useEffect(() => {
+    const next = pendingFocus.current
+    if (!next) return
+    if (next.to === 'toggle') {
+      pendingFocus.current = null
       ;(toggleRef.current as HTMLElement | null)?.focus()
-    } else if (next?.to === 'heading' && next.href === pathname) {
+    } else if (next.to === 'firstLink') {
+      pendingFocus.current = null
+      sidebarRef.current?.querySelector<HTMLElement>('a[href]')?.focus()
+    } else if (next.href === pathname) {
       // Link to the page we are already on: no navigation will follow.
-      focusAfterClose.current = null
+      pendingFocus.current = null
       focusPageHeading()
     }
     // pathname is read, not watched: the effect below handles navigation.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drawerOpen, closeDrawer])
+  }, [desktopOpen, drawerOpen])
 
   // After navigating from the drawer, focus the new page's heading.
   useEffect(() => {
-    const next = focusAfterClose.current
+    const next = pendingFocus.current
     if (next?.to === 'heading' && next.href === pathname) {
-      focusAfterClose.current = null
+      pendingFocus.current = null
       focusPageHeading()
     }
   }, [pathname])
 
-  const onToggle = () => {
-    if (isDrawer) setDrawerOpen(true)
-    else setCollapsed((c) => !c)
-  }
-
-  const sidebarOpen = isDrawer ? drawerOpen : !collapsed
-  const toggleLabel = isDrawer ? 'Open menu' : collapsed ? 'Show menu' : 'Hide menu'
   const dialogProps =
     isDrawer && drawerOpen
       ? ({ role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu' } as const)
       : {}
 
   return (
-    <XStack minH="100vh" w="100%">
-      {drawerOpen && (
-        <YStack
-          aria-hidden
-          display="none max-md:flex"
-          position="fixed"
-          t={0}
-          l={0}
-          r={0}
-          b={0}
-          bg="shadow-6"
-          z={30}
-          onPress={() => closeDrawer({ to: 'toggle' })}
-        />
-      )}
+    <div className={styles.shell}>
+      <div
+        className={styles.backdrop}
+        data-open={drawerOpen}
+        aria-hidden
+        onClick={() => closeMenu()}
+      />
 
-      <YStack
+      <div
         ref={sidebarRef}
         id={SIDEBAR_ID}
+        className={styles.sidebar}
+        data-desktop-open={desktopOpen}
+        data-drawer-open={drawerOpen}
         {...dialogProps}
-        display={`${collapsed ? 'none' : 'flex'} max-md:${drawerOpen ? 'flex' : 'none'}`}
-        position="sticky max-md:fixed"
-        t={0}
-        l={0}
-        h="100vh"
-        w="30% max-md:85%"
-        minW={220}
-        maxW={320}
-        shrink={0}
-        overflowY="auto"
-        overflowX="hidden"
-        bg="color-2"
-        borderRightWidth={1}
-        borderColor="border-color"
-        z={40}
       >
-        <SideNav
-          clubName={clubName}
-          onClose={() => closeDrawer({ to: 'toggle' })}
-          onNavigate={(href) => {
-            if (drawerOpen) closeDrawer({ to: 'heading', href })
-          }}
-        />
-      </YStack>
+        <div className={styles.panel}>
+          <YStack minH="100%" bg="color-2" borderRightWidth={1} borderColor="border-color">
+            <SideNav
+              clubName={clubName}
+              onClose={() => closeMenu()}
+              onNavigate={(href) => {
+                if (drawerOpen) closeMenu({ to: 'heading', href })
+              }}
+            />
+          </YStack>
+        </div>
+      </div>
 
-      <YStack ref={contentRef} flex={1} minW={0}>
+      <div className={styles.content} inert={drawerOpen}>
         <XStack
           render="header"
           position="sticky"
@@ -178,26 +170,28 @@ export function AppShell({ clubName, children }: AppShellProps) {
           borderBottomWidth={1}
           borderColor="border-color"
         >
-          <Button
-            ref={toggleRef}
-            size="sm"
-            variant="quiet"
-            aria-controls={SIDEBAR_ID}
-            aria-expanded={sidebarOpen}
-            aria-label={toggleLabel}
-            onPress={onToggle}
-          >
-            ☰
-          </Button>
-          <SizableText fontWeight="600" display="none max-md:flex">
-            {clubName}
-          </SizableText>
+          <div className={styles.brand} data-visible={!desktopOpen}>
+            <Button
+              ref={toggleRef}
+              size="sm"
+              variant="quiet"
+              aria-controls={SIDEBAR_ID}
+              aria-expanded={menuOpen}
+              aria-label="Open menu"
+              onPress={openMenu}
+            >
+              ☰
+            </Button>
+            <SizableText fontWeight="700" size="lg">
+              {APP_NAME}
+            </SizableText>
+          </div>
         </XStack>
 
         <YStack render="main" w="100%" maxW={1100} mx="auto" p="6 max-sm:4">
           {children}
         </YStack>
-      </YStack>
-    </XStack>
+      </div>
+    </div>
   )
 }

@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { AppShell } from '@/components/AppShell'
+import { APP_NAME } from '@/lib/app'
 import { TamaguiProviders } from './TamaguiProviders'
 
 const geistSans = Geist({
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: { default: 'SportGment', template: '%s · SportGment' },
+  title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
   description: 'Club hub for fans, players, coaches and staff.',
 }
 

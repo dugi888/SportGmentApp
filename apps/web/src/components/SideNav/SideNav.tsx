@@ -16,7 +16,7 @@ function isActive(pathname: string, href: string) {
 
 type SideNavProps = {
   clubName: string
-  /** Closes the mobile drawer (the button is only visible below `md`). */
+  /** Closes the menu (✕ in the header, on every screen size). */
   onClose: () => void
   /** Called when a menu link is followed. */
   onNavigate: (href: string) => void
@@ -34,7 +34,7 @@ export function SideNav({ clubName, onClose, onNavigate }: SideNavProps) {
         <Button
           size="sm"
           variant="quiet"
-          display="none max-md:flex"
+          aria-controls="app-sidebar"
           aria-label="Close menu"
           onPress={onClose}
         >
