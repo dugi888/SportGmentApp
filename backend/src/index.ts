@@ -10,6 +10,7 @@ import trainingsData from '../data/trainings.json'
 import type { NewsItem, Player, Team, Training } from './types'
 
 export type * from './types'
+export { ROLES } from './types'
 
 const team = teamData as Team
 const players = playersData as Player[]
@@ -41,3 +42,14 @@ export async function getNewsItem(id: string): Promise<NewsItem | undefined> {
 export async function getTrainings(): Promise<Training[]> {
   return [...trainings].sort((a, b) => a.startsAt.localeCompare(b.startsAt))
 }
+
+/** Authentication (mock or real API, chosen by AUTH_BACKEND). */
+export {
+  AuthUnavailableError,
+  assertAuthConfig,
+  authBackendKind,
+  getMe,
+  login,
+  refresh,
+} from './auth'
+export type { AuthBackend, AuthBackendKind } from './auth'

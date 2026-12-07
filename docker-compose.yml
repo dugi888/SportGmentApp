@@ -17,6 +17,11 @@ services:
     environment:
       # file watching through Docker Desktop bind mounts (Windows/macOS)
       - WATCHPACK_POLLING=true
+    # Auth secrets (AUTH_BACKEND, SESSION_SECRET, …). Never baked into an image:
+    # .dockerignore excludes .env*.
+    env_file:
+      - path: apps/web/.env.local
+        required: false
 
   # Production-like image: `docker compose --profile prod up web-prod`
   web-prod:
@@ -26,3 +31,6 @@ services:
       target: runner
     ports:
       - "3001:3000"
+    env_file:
+      - path: apps/web/.env.local
+        required: false

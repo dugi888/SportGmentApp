@@ -1,8 +1,11 @@
 import { getTeam } from '@sportgment/backend'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { Suspense } from 'react'
 import './globals.css'
 import { AppShell } from '@/components/AppShell'
+import { UserMenu } from '@/components/UserMenu'
+import { UserMenuSkeleton } from '@/components/UserMenuSkeleton'
 import { APP_NAME } from '@/lib/app'
 import { TamaguiProviders } from './TamaguiProviders'
 
@@ -37,7 +40,17 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body>
         <TamaguiProviders>
-          <AppShell clubName={clubName}>{children}</AppShell>
+          <AppShell
+            clubName={clubName}
+            userSlot={
+              // Reads the session: only this slot is dynamic, the rest stays prerendered.
+              <Suspense fallback={<UserMenuSkeleton />}>
+                <UserMenu />
+              </Suspense>
+            }
+          >
+            {children}
+          </AppShell>
         </TamaguiProviders>
       </body>
     </html>

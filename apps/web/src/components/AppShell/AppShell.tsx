@@ -29,6 +29,8 @@ function focusPageHeading() {
 
 type AppShellProps = {
   clubName: string
+  /** Right side of the top bar: "Sign in" or the user's menu (streams in, see layout). */
+  userSlot: ReactNode
   children: ReactNode
 }
 
@@ -41,7 +43,7 @@ type AppShellProps = {
  * from CSS and the default state, so it matches the server HTML; the state is
  * deliberately not persisted (see the plan).
  */
-export function AppShell({ clubName, children }: AppShellProps) {
+export function AppShell({ clubName, userSlot, children }: AppShellProps) {
   // `false` on the server and during hydration, then the real value.
   const isDrawer = useSyncExternalStore(
     subscribeDrawerQuery,
@@ -186,6 +188,9 @@ export function AppShell({ clubName, children }: AppShellProps) {
               {APP_NAME}
             </SizableText>
           </div>
+          <XStack ml="auto" items="center">
+            {userSlot}
+          </XStack>
         </XStack>
 
         <YStack render="main" w="100%" maxW={1100} mx="auto" p="6 max-sm:4">

@@ -56,3 +56,45 @@ export type Training = {
   startsAt: string
   durationMinutes: number
 }
+
+// ---------------------------------------------------------------------------
+// Authentication. Shapes mirror ASP.NET Identity's MapIdentityApi (bearer mode)
+// plus the custom `GET /me` endpoint (see docu/plans/202612071713-authentication.md).
+// ---------------------------------------------------------------------------
+
+/** Every role in one place: a new role is one more entry here. */
+export const ROLES = ['fan', 'player', 'coach', 'staff', 'admin'] as const
+export type Role = (typeof ROLES)[number]
+
+export type LoginRequest = {
+  email: string
+  password: string
+}
+
+/** Identity's `AccessTokenResponse`. The tokens are opaque strings: never parse them. */
+export type AccessTokenResponse = {
+  tokenType: 'Bearer'
+  accessToken: string
+  /** Seconds until the access token expires. */
+  expiresIn: number
+  refreshToken: string
+}
+
+/** ProblemDetails `detail` values of a failed `POST /login`. */
+export type AuthErrorDetail = 'Failed' | 'LockedOut' | 'NotAllowed' | 'RequiresTwoFactor'
+
+export type LoginResult =
+  | { ok: true; tokens: AccessTokenResponse }
+  | { ok: false; error: AuthErrorDetail }
+
+/** `rejected`: the refresh token is invalid or expired (a definitive answer: sign out). */
+export type RefreshResult = { ok: true; tokens: AccessTokenResponse } | { ok: false; error: 'rejected' }
+
+/** `GET /me` */
+export type AuthUser = {
+  id: string
+  email: string
+  displayName: string
+  /** One or more roles; every account has at least `fan`. */
+  roles: Role[]
+}

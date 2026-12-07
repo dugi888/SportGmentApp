@@ -65,6 +65,9 @@ Development stages: web app → CI/CD for web → mobile app → CI/CD for mobil
 
 Requirements: Node.js >= 20.9 (22 recommended), pnpm 10 (`corepack enable` picks up the version pinned in `package.json`).
 
+Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in the secrets (the file explains how to
+generate them). The app refuses to start without `AUTH_BACKEND` and `SESSION_SECRET`.
+
 ```sh
 pnpm install
 pnpm dev           # http://localhost:3000
@@ -80,6 +83,26 @@ pnpm typecheck
 docker compose up web                      # dev server with hot reload on http://localhost:3000
 docker compose --profile prod up web-prod  # production image on http://localhost:3001
 ```
+
+Both services read `apps/web/.env.local` at runtime; it is never copied into an image.
+
+### Demo accounts (`AUTH_BACKEND=mock`, local use only)
+
+Until the ASP.NET Identity API exists, sign-in uses the mock in `backend/src/auth/mock.ts`. The top bar
+shows a "Demo mode" badge. Every account uses the password `SportGment1!` (stored only as a scrypt hash
+in `backend/data/users.json`).
+
+| Email | Roles |
+|---|---|
+| `admin@sportgment.test` | fan, admin |
+| `staff@sportgment.test` | fan, staff |
+| `coach@sportgment.test` | fan, coach |
+| `player@sportgment.test` | fan, player |
+| `captain@sportgment.test` | fan, player, staff |
+| `fan@sportgment.test` | fan |
+| `unconfirmed@sportgment.test` | fan (email not confirmed: sign-in is refused) |
+
+Five wrong passwords lock an account for 5 minutes (in memory; a restart clears it).
 
 ## Branching
 

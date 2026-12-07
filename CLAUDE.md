@@ -63,6 +63,20 @@ Tamagui components need React context, so files that use them must be Client Com
 
 `next.config.ts` uses `output: 'standalone'` with `outputFileTracingRoot` at the repo root. The Docker `runner` stage depends on both.
 
+## Authentication
+
+Plan and decisions: `docu/plans/202612071713-authentication.md`. Next.js is a Backend-for-Frontend: the browser never sees a token.
+
+- **Env** (`apps/web/.env.local`, template `.env.example`): `AUTH_BACKEND=mock|api` (required, no default, no fallback), `SESSION_SECRET`, and `MOCK_AUTH_SECRET` (mock) or `AUTH_API_URL` (api). `src/instrumentation.ts` refuses to start without them. Config is read lazily, so `next build` needs none of it.
+- **Backend** (`backend/src/auth/`): `index.ts` picks `mock.ts` or `api.ts` and dynamically imports only that one. Both implement `AuthBackend` and match ASP.NET Identity's shapes. Transient failures (timeout, network, 5xx) throw `AuthUnavailableError`; definitive answers are returned values.
+- **Session** (`lib/session.ts`): the token pair is sealed with iron-session into one httpOnly cookie (`__Host-sg_session` in production, `sg_session` in dev). To delete it, set it with `clearedSessionCookieOptions()`. A bare `delete()` doesn't clear a `__Host-` cookie.
+- **DAL** (`lib/auth.ts`): `getCurrentUser()` (`'use cache: private'`, tagged `user:<id>`) returns `signed-in | guest | unavailable`; `requireUser(nextPath)` / `requireRole(nextPath, ...roles)`. Call them in every page, Server Action and Route Handler that needs a user. Read them inside `<Suspense>` (see `app/account/page.tsx`). Hiding UI is not authorization. A Server Action that changes the user's roles calls ``updateTag(`user:${id}`)``.
+- **`unavailable` is not a sign-out:** `requireUser` throws, and `app/error.tsx` offers a retry. Never redirect to login on it.
+- **`proxy.ts`** refreshes tokens within 5 minutes of expiry (1.5 s timeout; a transient failure keeps the cookie) and redirects guests away from `PROTECTED_PREFIXES`. Add new member-only path prefixes there **and** call the DAL in the page.
+- Redirect targets from user input go through `safeNextPath()` (`lib/redirect.ts`).
+- `forbidden()` (403 → `app/forbidden.tsx`) needs `experimental.authInterrupts`, which is on. Like `notFound()` inside `<Suspense>`, it returns HTTP 200.
+- Demo accounts and their password: README.
+
 ## Tamagui 3 / v6 preset style grammar
 
 This differs from most Tamagui examples online. The type checker does not catch everything, so check the dev-server log for `[tamagui]` warnings.
@@ -73,7 +87,8 @@ This differs from most Tamagui examples online. The type checker does not catch 
 - For scrollable areas, use `overflowY="auto"` with `overflowX="hidden"`. `overflow="scroll"` always shows both scrollbars.
 - `flex={1}` gives a 0 basis. In a container that switches to a column (e.g. `flexDirection="row max-sm:column"`), it collapses the child's height, so use `grow={1} shrink={1}` instead.
 - Modals: use Tamagui `Dialog` (portal, focus trap, Escape). Focus callbacks such as `onCloseAutoFocus` receive a details object with `cancel()`, not a DOM event with `preventDefault()`. See `packages/ui/src/NewsGallery/`.
-- Tamagui's reset CSS removes the outline from `button`. `apps/web/src/app/globals.css` restores it with `:focus-visible`.
+- Tamagui's reset CSS removes the outline from `button`. `apps/web/src/app/globals.css` restores it with `:focus-visible`. The reset also applies `all: unset` to native `input`s, so a native checkbox needs `appearance: auto` (see `LoginForm.module.css`).
+- `Button` accepts `type="submit"` for forms. Native form fields (`Input`, `Label htmlFor`) work with Server Actions.
 - Token values have no `$`: `p="4"`, `gap="2"`, `bg="background"`, `borderColor="border-color"`, `color="color-10"`, `fontSize="2xl"`, `rounded="lg"`. Palette colors look like `red-600`.
 - Media queries and pseudo states are inline value clauses: `flexDirection="row max-md:column"`, `color="gray hover:blue"`. The old `$sm={{…}}`, `hoverStyle` and `pressStyle` props are removed.
 - To set the HTML element, use `render="main"` (the old `tag` prop is gone).
