@@ -49,8 +49,15 @@ This is also a learning project. I am building it to learn **AI-assisted enginee
 apps/web/       Next.js web app
 packages/ui/    Shared Tamagui config and components (web now, mobile later)
 backend/        Mock backend: JSON data and typed access functions
-docu/           Requirements (general.md, web.md, mobile.md) and feature plans (docu/plans)
+docu/           Requirements (general.md, web.md, mobile.md), feature plans (docu/plans)
+                and explanations of how features work (docu/explanations)
 ```
+
+### How it works
+
+Explanations of how individual features work, for readers of this repository:
+
+- [Authentication](docu/explanations/authentication.md): signing in, sessions, token refresh, roles and demo accounts
 
 ## Development workflow
 
