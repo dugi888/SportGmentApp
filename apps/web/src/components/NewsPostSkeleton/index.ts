@@ -1,0 +1,1 @@
+export { NewsPostSkeleton } from './NewsPostSkeleton'

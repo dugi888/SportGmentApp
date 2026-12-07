@@ -4,7 +4,7 @@ SportGment is a cross-platform app (web and mobile) for a sports club. For fans,
 
 The goal is to replace the scattered group chats, spreadsheets and phone calls a club normally runs on. A player who can't make training reports it in the app with a reason. An injured player informs the medical staff, who then track the recovery. Coaches publish next week's trainings, share video analysis of the last match, collect players' comments and check understanding with a short quiz.
 
-This is also a learning project. I am building it to learn **AI-assisted engineering**: working with an AI coding agent (Claude Code) as a pair programmer. I write requirements and review results; the agent plans and implements. The process matters as much as the product: written requirements, a plan before every feature, small reviewable changes and keeping the agent's instructions (`CLAUDE.md`) up to date.
+This is also a learning project. I am building it to learn **AI-assisted engineering**: working with an AI coding agent (Claude Code) as a pair programmer. I write requirements and review results; the agents plan and implement, with other models (provided by Copilot) I review plans for features. The process matters as much as the product: written requirements, a plan before every feature, small reviewable changes and keeping the agent's instructions (`CLAUDE.md`) up to date.
 
 ## Features (planned)
 
@@ -17,17 +17,17 @@ This is also a learning project. I am building it to learn **AI-assisted enginee
 
 ## Tech stack
 
-| Area | Choice |
-|---|---|
-| Language | TypeScript |
-| Web | Next.js (App Router, React Server Components) |
-| Mobile | React Native, sharing code with web (later stage) |
-| UI | Tamagui: one component and styling system for web and mobile |
-| Backend | Mock backend serving JSON data for now; to be replaced by a real API later |
-| Package manager | pnpm (workspaces monorepo) |
-| Local environment | Docker and Docker Compose |
-| CI/CD | GitHub Actions |
-| Hosting | Vercel (web) |
+| Area              | Choice                                                                     |
+| ----------------- | -------------------------------------------------------------------------- |
+| Language          | TypeScript                                                                 |
+| Web               | Next.js (App Router, React Server Components)                              |
+| Mobile            | React Native, sharing code with web (later stage)                          |
+| UI                | Tamagui: one component and styling system for web and mobile               |
+| Backend           | Mock backend serving JSON data for now; to be replaced by a real API later |
+| Package manager   | pnpm (workspaces monorepo)                                                 |
+| Local environment | Docker and Docker Compose                                                  |
+| CI/CD             | GitHub Actions                                                             |
+| Hosting           | Vercel (web)                                                               |
 
 ## Design
 

@@ -1,0 +1,1 @@
+export { NewsNotFoundView } from './NewsNotFoundView'

@@ -1,5 +1,5 @@
-import { getNews } from '@sportgment/backend'
+import { loadNews } from '@/lib/news'
 
 export async function GET() {
-  return Response.json(await getNews())
+  return Response.json(await loadNews())
 }

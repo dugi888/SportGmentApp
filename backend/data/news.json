@@ -4,20 +4,238 @@
     "title": "Season preparations begin",
     "summary": "The squad returned to training ahead of the new season with a full week of fitness testing.",
     "category": "article",
-    "publishedAt": "2026-12-01T10:00:00Z"
+    "author": "Club Media Team",
+    "publishedAt": "2026-12-01T10:00:00Z",
+    "body": [
+      "The players reported back to the training ground on Monday morning for the first session of pre-season. After a short welcome from the head coach, the squad went straight into a full programme of medical checks and fitness testing.",
+      "The sports science staff ran sprint, endurance and strength tests over three days. The results will shape individual training loads for the coming weeks, with extra recovery work planned for players returning from injury.",
+      "The week ended with a light tactical session and a squad meeting about the goals for the season. The first friendly match is scheduled for the end of the month."
+    ],
+    "image": {
+      "src": "/images/news/n1.svg",
+      "alt": "Illustration of a football on a coloured background"
+    },
+    "gallery": [
+      {
+        "src": "/images/news/n1/gallery-1.svg",
+        "alt": "Illustration of training cones on a pitch",
+        "caption": "Day one: agility drills with the full squad."
+      },
+      {
+        "src": "/images/news/n1/gallery-2.svg",
+        "alt": "Illustration of a football",
+        "caption": "New match balls for the season arrived on Tuesday."
+      },
+      {
+        "src": "/images/news/n1/gallery-3.svg",
+        "alt": "Illustration of an empty stadium",
+        "caption": "The squad ended the week with a walk around the stadium."
+      }
+    ]
   },
   {
     "id": "n2",
     "title": "Coach interview: our goals this year",
     "summary": "The head coach talks about tactics, young players and expectations for the season.",
     "category": "interview",
-    "publishedAt": "2026-12-02T15:30:00Z"
+    "author": "Ana Kovač",
+    "publishedAt": "2026-12-02T15:30:00Z",
+    "body": [
+      "Q: What is the main goal for this season? A: To play our football every week, regardless of the opponent. Results follow when the team is clear about its ideas.",
+      "Q: Will we see young players in the first team? A: Absolutely. Three academy players have trained with us all summer and they have earned their chance.",
+      "Q: What changes tactically? A: We want to press higher and be braver on the ball. That takes time, so we ask the fans for patience in the first weeks."
+    ],
+    "image": {
+      "src": "/images/news/n2.svg",
+      "alt": "Illustration of a microphone on a coloured background"
+    }
   },
   {
     "id": "n3",
     "title": "Match report: 2-1 win at home",
     "summary": "A late goal secured three points in front of a full stadium.",
     "category": "match-report",
-    "publishedAt": "2026-12-03T20:45:00Z"
+    "author": "Marko Petrović",
+    "publishedAt": "2026-12-03T20:45:00Z",
+    "body": [
+      "The home side started brightly and took the lead after twelve minutes, when a quick combination down the left ended with a low finish into the far corner.",
+      "The visitors equalised just before half-time from a set piece. The second half was tight, with few chances at either end, until the substitutes changed the rhythm of the game.",
+      "In the 88th minute a header from a corner sent the stadium into celebration. The team held on through four minutes of added time to secure the win."
+    ],
+    "image": {
+      "src": "/images/news/n3.svg",
+      "alt": "Illustration of a football pitch seen from above"
+    },
+    "gallery": [
+      {
+        "src": "/images/news/n3/gallery-1.svg",
+        "alt": "Illustration of a full stadium under floodlights",
+        "caption": "A full house for the home opener."
+      },
+      {
+        "src": "/images/news/n3/gallery-2.svg",
+        "alt": "Illustration of a football pitch seen from above",
+        "caption": "Kick-off: the team lined up in a 4-3-3."
+      },
+      {
+        "src": "/images/news/n3/gallery-3.svg",
+        "alt": "Illustration of a ball hitting the net",
+        "caption": "12′: the low finish into the far corner."
+      },
+      {
+        "src": "/images/news/n3/gallery-4.svg",
+        "alt": "Illustration of a cheering crowd",
+        "caption": "The home end celebrates the opening goal."
+      },
+      {
+        "src": "/images/news/n3/gallery-5.svg",
+        "alt": "Illustration of a header going into the goal",
+        "caption": "88′: the winning header from a corner."
+      },
+      {
+        "src": "/images/news/n3/gallery-6.svg",
+        "alt": "Illustration of a trophy",
+        "caption": "Three points and a lap of honour at full time."
+      }
+    ]
+  },
+  {
+    "id": "n4",
+    "title": "Academy graduate signs first professional contract",
+    "summary": "The 18-year-old midfielder commits his future to the club until 2029.",
+    "category": "article",
+    "author": "Club Media Team",
+    "publishedAt": "2026-12-04T09:15:00Z",
+    "body": [
+      "One of the brightest talents from our academy has signed his first professional contract, keeping him at the club until the summer of 2029.",
+      "The midfielder joined the club at the age of nine and has captained every youth team he played in. He made his first-team debut in a friendly last season.",
+      "\"This club is my home. I want to repay the trust the coaches have shown in me,\" he said after signing."
+    ],
+    "image": {
+      "src": "/images/news/n4.svg",
+      "alt": "Illustration of a football on a coloured background"
+    }
+  },
+  {
+    "id": "n5",
+    "title": "Captain on leadership and the dressing room",
+    "summary": "Our captain explains how the senior players help the new signings settle in.",
+    "category": "interview",
+    "author": "Ana Kovač",
+    "publishedAt": "2026-12-04T17:00:00Z",
+    "body": [
+      "Q: How do you welcome new players? A: Simple things. Someone shows them around the city, someone sits with them at lunch. Feeling at home off the pitch helps on it.",
+      "Q: What makes a good captain? A: Being the same person on a bad day as on a good one. The young players watch how you react.",
+      "Q: A message for the fans? A: Keep filling the stadium. We feel it, especially in the last ten minutes."
+    ],
+    "image": {
+      "src": "/images/news/n5.svg",
+      "alt": "Illustration of a microphone on a coloured background"
+    }
+  },
+  {
+    "id": "n6",
+    "title": "Match report: hard-fought draw away from home",
+    "summary": "A disciplined defensive display earned a point on a difficult pitch.",
+    "category": "match-report",
+    "author": "Marko Petrović",
+    "publishedAt": "2026-12-05T21:10:00Z",
+    "body": [
+      "On a heavy, rain-soaked pitch, neither side could find its passing rhythm. The first half passed without a shot on target.",
+      "The hosts went ahead early in the second half, but our team responded well. A penalty, won by a determined run into the box, levelled the score on the hour.",
+      "The final half hour belonged to the defenders, who blocked shot after shot. The goalkeeper made two important saves to protect a valuable away point."
+    ],
+    "image": {
+      "src": "/images/news/n6.svg",
+      "alt": "Illustration of a football pitch seen from above"
+    },
+    "gallery": [
+      {
+        "src": "/images/news/n6/gallery-1.svg",
+        "alt": "Illustration of a stadium in the rain",
+        "caption": "Heavy rain before kick-off."
+      },
+      {
+        "src": "/images/news/n6/gallery-2.svg",
+        "alt": "Illustration of a football pitch seen from above",
+        "caption": "A tight first half on a difficult surface."
+      },
+      {
+        "src": "/images/news/n6/gallery-3.svg",
+        "alt": "Illustration of a penalty kick going in",
+        "caption": "60′: the equaliser from the penalty spot."
+      },
+      {
+        "src": "/images/news/n6/gallery-4.svg",
+        "alt": "Illustration of a defensive line of markers",
+        "caption": "The back line held firm for the final half hour."
+      },
+      {
+        "src": "/images/news/n6/gallery-5.svg",
+        "alt": "Illustration of travelling fans",
+        "caption": "The travelling fans stayed until the end."
+      },
+      {
+        "src": "/images/news/n6/gallery-6.svg",
+        "alt": "Illustration of a football",
+        "caption": "A valuable away point."
+      }
+    ]
+  },
+  {
+    "id": "n7",
+    "title": "New training ground facilities open",
+    "summary": "A renovated gym and a second full-size pitch are ready for the first team and academy.",
+    "category": "article",
+    "author": "Club Media Team",
+    "publishedAt": "2026-12-06T11:00:00Z",
+    "body": [
+      "After six months of work, the renovated training ground is open. The gym has doubled in size and now includes a dedicated rehabilitation area for injured players.",
+      "A second full-size pitch with a hybrid grass surface means the first team and the academy no longer have to share training times.",
+      "The club thanks its partners and supporters, whose contributions made the project possible."
+    ],
+    "image": {
+      "src": "/images/news/n7.svg",
+      "alt": "Illustration of a football on a coloured background"
+    },
+    "gallery": [
+      {
+        "src": "/images/news/n7/gallery-1.svg",
+        "alt": "Illustration of a modern training building",
+        "caption": "The renovated main building."
+      },
+      {
+        "src": "/images/news/n7/gallery-2.svg",
+        "alt": "Illustration of a football pitch seen from above",
+        "caption": "The new hybrid-grass pitch."
+      },
+      {
+        "src": "/images/news/n7/gallery-3.svg",
+        "alt": "Illustration of training equipment",
+        "caption": "The rehabilitation area in the new gym."
+      },
+      {
+        "src": "/images/news/n7/gallery-4.svg",
+        "alt": "Illustration of a trophy cabinet",
+        "caption": "The club’s honours on display in the entrance hall."
+      }
+    ]
+  },
+  {
+    "id": "n8",
+    "title": "Physio Q&A: how we manage recovery",
+    "summary": "The head of medical explains how player workloads are monitored between matches.",
+    "category": "interview",
+    "author": "Ana Kovač",
+    "publishedAt": "2026-12-07T08:30:00Z",
+    "body": [
+      "Q: What happens the day after a match? A: Every player fills in a short wellness report, and we combine it with GPS data from the game to plan the recovery day.",
+      "Q: How do you prevent injuries? A: By keeping training loads steady. Sudden spikes are the biggest risk, so we plan the whole week, not single sessions.",
+      "Q: How do players report a problem? A: Directly to the medical team, as early as possible. A small issue reported on Monday is much easier to manage than a big one on Friday."
+    ],
+    "image": {
+      "src": "/images/news/n8.svg",
+      "alt": "Illustration of a microphone on a coloured background"
+    }
   }
 ]

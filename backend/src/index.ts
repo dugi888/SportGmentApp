@@ -33,6 +33,10 @@ export async function getNews(): Promise<NewsItem[]> {
   return [...news].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 }
 
+export async function getNewsItem(id: string): Promise<NewsItem | undefined> {
+  return news.find((n) => n.id === id)
+}
+
 /** Soonest first. */
 export async function getTrainings(): Promise<Training[]> {
   return [...trainings].sort((a, b) => a.startsAt.localeCompare(b.startsAt))
