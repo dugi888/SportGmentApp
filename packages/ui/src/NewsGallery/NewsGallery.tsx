@@ -61,7 +61,7 @@ export function NewsGallery({ images, title }: NewsGalleryProps) {
               }}
               p="0"
               borderWidth={0}
-              rounded="md"
+              rounded="sm"
               overflow="hidden"
               cursor="pointer"
               bg="color-3"
@@ -126,7 +126,7 @@ export function NewsGallery({ images, title }: NewsGalleryProps) {
                   objectFit="contain"
                   w="100%"
                   aspectRatio={4 / 3}
-                  rounded="md"
+                  rounded="sm"
                   bg="color-2"
                 />
 

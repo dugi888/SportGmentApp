@@ -12,7 +12,7 @@ export const SgCard = styled(YStack, {
   bg: 'background',
   borderColor: 'border-color',
   borderWidth: 1,
-  rounded: 'lg',
+  rounded: 'sm',
   p: '4',
   gap: '2',
 })

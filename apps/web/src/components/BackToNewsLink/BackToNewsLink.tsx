@@ -5,8 +5,8 @@ import Link from 'next/link'
 
 export function BackToNewsLink() {
   return (
-    <Link href="/news" className="sg-link" style={{ alignSelf: 'flex-start' }}>
-      <SizableText color="color-10 hover:color">← Back to news</SizableText>
+    <Link href="/news" className="sg-text-link" style={{ alignSelf: 'flex-start' }}>
+      <SizableText fontWeight="600">All news</SizableText>
     </Link>
   )
 }

@@ -19,9 +19,9 @@ type UserMenuViewProps = {
 function DemoBadge() {
   return (
     <span title="Sign-in uses demo accounts (mock backend)">
-      <XStack px="2" py="1" rounded="md" bg="yellow-200" borderWidth={1} borderColor="yellow-500">
-        <SizableText size="sm" fontWeight="600" color="yellow-900">
-          Demo mode
+      <XStack px="2" py="1" rounded="sm" borderWidth={1} borderStyle="dashed" borderColor="color-7">
+        <SizableText size="sm" fontWeight="500" color="color-10">
+          Demo<span className={styles.wide}> mode</span>
         </SizableText>
       </XStack>
     </span>
@@ -88,8 +88,8 @@ function SignedInMenu({ user }: { user: CurrentUser }) {
         onPress={() => setOpen((value) => !value)}
       >
         <XStack items="center" gap="2">
-          <XStack w={28} h={28} rounded="full" bg="color-5" items="center" justify="center" aria-hidden>
-            <SizableText size="sm" fontWeight="700">
+          <XStack w={30} h={30} rounded="full" bg="club-yellow" items="center" justify="center" aria-hidden>
+            <SizableText size="sm" fontWeight="700" color="club-black">
               {initials(user.displayName)}
             </SizableText>
           </XStack>
@@ -107,18 +107,20 @@ function SignedInMenu({ user }: { user: CurrentUser }) {
           bg="background"
           borderWidth={1}
           borderColor="border-color"
-          rounded="lg"
-          shadowColor="shadow-3"
-          shadowRadius={12}
+          rounded="sm"
+          shadowColor="shadow-4"
+          shadowRadius={16}
         >
           <YStack gap="1">
-            <SizableText fontWeight="700">{user.displayName}</SizableText>
+            <SizableText fontFamily="heading" fontWeight="700" fontSize="2xl" lineHeight="2xl">
+              {user.displayName}
+            </SizableText>
             <Paragraph size="sm" color="color-10">
               {rolesSummary(user.roles)}
             </Paragraph>
           </YStack>
           <Link href="/account" className="sg-link" onClick={() => setOpen(false)}>
-            <XStack px="2" py="2" rounded="md" bg="background hover:color-3">
+            <XStack px="2" py="2" rounded="sm" bg="background hover:color-2">
               <SizableText>My account</SizableText>
             </XStack>
           </Link>
@@ -159,8 +161,10 @@ export function UserMenuView({ state, demoMode }: UserMenuViewProps) {
     const href = pathname.startsWith('/login') ? '/login' : loginPath(pathname)
     content = (
       <Link href={href} className="sg-link">
-        <XStack px="3" py="2" rounded="md" bg="color-3 hover:color-4">
-          <SizableText fontWeight="600">Sign in</SizableText>
+        <XStack px="4" py="2" rounded="sm" bg="color hover:color-10">
+          <SizableText fontWeight="600" color="background">
+            Sign in
+          </SizableText>
         </XStack>
       </Link>
     )

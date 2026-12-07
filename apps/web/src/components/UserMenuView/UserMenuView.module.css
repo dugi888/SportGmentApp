@@ -16,7 +16,8 @@
 
 /* Small screens: the initials are enough. */
 @media (max-width: 479.98px) {
-  .name {
+  .name,
+  .wide {
     display: none;
   }
 }

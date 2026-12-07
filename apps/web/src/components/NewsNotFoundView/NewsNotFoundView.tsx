@@ -1,14 +1,13 @@
 'use client'
 
-import { H1, Paragraph, YStack } from '@sportgment/ui'
-import { BackToNewsLink } from '@/components/BackToNewsLink'
+import { StatusView } from '@/components/StatusView'
 
 export function NewsNotFoundView() {
   return (
-    <YStack gap="4">
-      <H1 fontSize="4xl">Post not found</H1>
-      <Paragraph>This post does not exist or has been removed.</Paragraph>
-      <BackToNewsLink />
-    </YStack>
+    <StatusView
+      title="Post not found"
+      message="This post doesn't exist or has been removed. The news page lists everything the club has published."
+      link={{ href: '/news', label: 'Go to all news' }}
+    />
   )
 }

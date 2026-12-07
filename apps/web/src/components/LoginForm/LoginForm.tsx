@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, Input, Label, Paragraph, YStack } from '@sportgment/ui'
+import { Input, Label, Paragraph, PrimaryButton, YStack } from '@sportgment/ui'
 import { useSearchParams } from 'next/navigation'
 import { Suspense, useActionState, useId } from 'react'
 import { type LoginState, login } from '@/app/login/actions'
@@ -35,7 +35,7 @@ export function LoginForm() {
       {/* Always rendered, so screen readers announce the error when it appears. */}
       <div id={errorId} aria-live="polite" className={styles.error}>
         {state?.error ? (
-          <YStack p="3" rounded="md" bg="red-100" borderWidth={1} borderColor="red-400">
+          <YStack p="3" rounded="sm" bg="red-100" borderLeftWidth={4} borderColor="red-600">
             <Paragraph color="red-900">{state.error}</Paragraph>
           </YStack>
         ) : null}
@@ -44,6 +44,7 @@ export function LoginForm() {
       <YStack gap="1">
         <Label htmlFor={`${id}-email`}>Email</Label>
         <Input
+          rounded="sm"
           id={`${id}-email`}
           name="email"
           type="email"
@@ -57,6 +58,7 @@ export function LoginForm() {
       <YStack gap="1">
         <Label htmlFor={`${id}-password`}>Password</Label>
         <Input
+          rounded="sm"
           id={`${id}-password`}
           name="password"
           type="password"
@@ -71,9 +73,9 @@ export function LoginForm() {
         Remember me
       </label>
 
-      <Button type="submit" disabled={pending} aria-disabled={pending}>
+      <PrimaryButton type="submit" size="lg" disabled={pending} aria-disabled={pending}>
         {pending ? 'Signing in…' : 'Sign in'}
-      </Button>
+      </PrimaryButton>
     </form>
   )
 }

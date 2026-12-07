@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
-  <defs><linearGradient id="g-n1-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1020"/><stop offset="1" stop-color="#d1343f"/></linearGradient></defs>
+  <defs><linearGradient id="g-n1-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141414"/><stop offset="1" stop-color="#3d3d3d"/></linearGradient></defs>
   <rect width="1200" height="900" fill="url(#g-n1-2)"/>
+  <polygon points="744,0 936,0 456,900 264,900" fill="#ffe41c" fill-opacity="0.14"/>
   <circle cx="600" cy="450" r="230" fill="#ffffff"/>
-    <g fill="#1f2937"><polygon points="600,370 676,425 647,514 553,514 524,425"/>
+    <g fill="#000000"><polygon points="600,370 676,425 647,514 553,514 524,425"/>
     <polygon points="600,226 650,248 640,295 560,295 550,248"/><polygon points="796,358 815,407 781,441 747,392 763,343"/>
     <polygon points="404,358 437,343 453,392 419,441 385,407"/><polygon points="721,612 682,648 636,631 660,587 709,575"/>
     <polygon points="479,612 491,575 540,587 564,631 518,648"/></g>

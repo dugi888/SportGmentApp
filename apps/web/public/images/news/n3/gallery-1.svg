@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
-  <defs><linearGradient id="g-n3-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1f6b"/><stop offset="1" stop-color="#7a4fd1"/></linearGradient></defs>
+  <defs><linearGradient id="g-n3-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1f1f"/><stop offset="1" stop-color="#383838"/></linearGradient></defs>
   <rect width="1200" height="900" fill="url(#g-n3-1)"/>
+  <polygon points="744,0 936,0 456,900 264,900" fill="#ffe41c" fill-opacity="0.14"/>
   <g fill="#ffffff" fill-opacity=".9"><path d="M120 700 L220 430 H980 L1080 700 Z" fill-opacity=".25"/>
     <rect x="210" y="300" width="14" height="140"/><rect x="976" y="300" width="14" height="140"/>
     <rect x="170" y="260" width="94" height="50" rx="6"/><rect x="936" y="260" width="94" height="50" rx="6"/></g>

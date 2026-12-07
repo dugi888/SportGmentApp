@@ -1,6 +1,14 @@
 'use client'
 
-import { Button, SizableText, type TamaguiElement, XStack, YStack } from '@sportgment/ui'
+import {
+  Button,
+  ClubBadge,
+  SizableText,
+  type TamaguiElement,
+  Theme,
+  XStack,
+  YStack,
+} from '@sportgment/ui'
 import { usePathname } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { SideNav } from '@/components/SideNav'
@@ -146,15 +154,18 @@ export function AppShell({ clubName, userSlot, children }: AppShellProps) {
         {...dialogProps}
       >
         <div className={styles.panel}>
-          <YStack minH="100%" bg="color-2" borderRightWidth={1} borderColor="border-color">
-            <SideNav
-              clubName={clubName}
-              onClose={() => closeMenu()}
-              onNavigate={(href) => {
-                if (drawerOpen) closeMenu({ to: 'heading', href })
-              }}
-            />
-          </YStack>
+          {/* The menu is the club's black kit in both colour modes. */}
+          <Theme name="dark" forceClassName>
+            <YStack minH="100%" bg="club-black" borderRightWidth={1} borderColor="border-color">
+              <SideNav
+                clubName={clubName}
+                onClose={() => closeMenu()}
+                onNavigate={(href) => {
+                  if (drawerOpen) closeMenu({ to: 'heading', href })
+                }}
+              />
+            </YStack>
+          </Theme>
         </div>
       </div>
 
@@ -184,7 +195,8 @@ export function AppShell({ clubName, userSlot, children }: AppShellProps) {
             >
               ☰
             </Button>
-            <SizableText fontWeight="700" size="lg">
+            <ClubBadge initials="SG" size={28} />
+            <SizableText fontFamily="heading" fontWeight="700" fontSize="2xl" lineHeight="2xl">
               {APP_NAME}
             </SizableText>
           </div>
@@ -193,7 +205,7 @@ export function AppShell({ clubName, userSlot, children }: AppShellProps) {
           </XStack>
         </XStack>
 
-        <YStack render="main" w="100%" maxW={1100} mx="auto" p="6 max-sm:4">
+        <YStack render="main" w="100%" maxW={1160} mx="auto" px="8 max-md:5 max-sm:4" py="8 max-sm:5">
           {children}
         </YStack>
       </div>

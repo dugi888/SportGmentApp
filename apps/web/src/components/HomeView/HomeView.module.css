@@ -1,0 +1,76 @@
+/*
+ * Home layout. Widths follow the content column (container queries), not the viewport,
+ * because the side menu changes the space available.
+ */
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* The one bold element: the club's name in black on a yellow block. Fixed club colours in both themes. */
+.masthead {
+  background: #ffe41c;
+  color: #000000;
+  border-radius: 4px;
+  padding: clamp(24px, 5cqi, 56px) clamp(20px, 5cqi, 56px) clamp(20px, 4cqi, 44px);
+}
+
+.clubName {
+  margin: 0;
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 11cqi, 7.5rem);
+  line-height: 0.95;
+  /* Room for descenders (p, g), relative to the type size so it holds at every width. */
+  padding-bottom: 0.15em;
+  letter-spacing: -0.01em;
+}
+
+.clubLine {
+  margin: 4px 0 0;
+  font-size: clamp(1rem, 2.2cqi, 1.25rem);
+  font-weight: 500;
+}
+
+/* Lead story on top, then two smaller ones side by side. */
+.news {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.news > :first-child {
+  grid-column: 1 / -1;
+}
+
+/* Next up (fixtures) and squad side by side. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px;
+}
+
+@container (max-width: 640px) {
+  .news,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Lists with hairline dividers instead of cards. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list > li {
+  /* Tamagui's reset applies `all: unset`, which makes li inline (no border on block content). */
+  display: block;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--border-color);
+}

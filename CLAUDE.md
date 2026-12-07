@@ -56,7 +56,7 @@ Components: one folder per component, in both `apps/web/src/components/` and `pa
 Layout: the root layout wraps every page in `AppShell` (`apps/web/src/components/`), which has a 30/70 sidebar and the page `<main>`. Pages render only their own content. Add menu entries in `SideNav.tsx`.
 - While the menu is open, the ✕ inside it closes it. While it's closed, ☰ plus `APP_NAME` (`src/lib/app.ts`) show at the top-left.
 - Opening and closing animate. Sizes, positions and transitions live in `AppShell/AppShell.module.css`, driven by `data-*` attributes, including the delayed `visibility` that keeps hidden links untabbable and the reduced-motion rule. Tamagui styles only the visuals inside.
-- Responsive layouts inside the content area should depend on the container's width, not the viewport, because the menu changes the available width. Use CSS grid `auto-fill` in a CSS Module, as in `NewsFeedView/NewsFeedView.module.css` (at most 3 columns, at least 260px each).
+- Responsive layouts inside the content area should depend on the container's width, not the viewport, because the menu changes the available width. Use CSS grid `auto-fill` in a CSS Module, as in `NewsFeedView/NewsFeedView.module.css` (at most 3 columns, at least 260px each), or container queries (`container-type: inline-size` + `@container`, `cqi` units), as in `HomeView/HomeView.module.css`.
 - Tamagui wraps `Button` in a `display: contents` theme `<span>`, so in DOM code use `closest()` rather than `parentElement`. Wrap Tamagui content in `next/link` with `className="sg-link"`.
 
 Tamagui components need React context, so files that use them must be Client Components (`'use client'`). `apps/web/src/app/TamaguiProviders.tsx` wraps the app: it injects `config.getCSS()` during SSR via `useServerInsertedHTML` and handles light/dark through `@tamagui/next-theme`. It runs in runtime mode, with no Tamagui compiler.
@@ -77,6 +77,29 @@ Plan and decisions: `docu/plans/202612071713-authentication.md`. Next.js is a Ba
 - `forbidden()` (403 → `app/forbidden.tsx`) needs `experimental.authInterrupts`, which is on. Like `notFound()` inside `<Suspense>`, it returns HTTP 200.
 - Demo accounts and their password: README.
 
+## Design system (club palette)
+
+Plan and reasoning: `docu/plans/202612071833-design-ui.md`.
+
+- **Colours:** club yellow `#ffe41c` and black `#000000`, as tokens `club-yellow`, `club-yellow-press`, `club-black`, `club-ink` and `club-muted` (`packages/ui/src/tamagui.config.ts`).
+  - The config remaps the v6 preset's neutral and blue ramps in **every** theme. `color-1…11`, `background` and the rest are a neutral ramp ending in `#000` (dark mode is true black), and `accent-background` is yellow. Prefer theme keys; use `club-*` tokens only for brand fills.
+  - **Yellow is a fill, never text or thin lines on a light surface** (1.23:1). Put black on yellow (16.4:1), or yellow on black (the menu).
+  - Status colours stay semantic: `red-600`, `orange-500` and `green-600`, never the brand yellow.
+- **Type:** Barlow (body) and Barlow Condensed (headlines, dates, shirt numbers), loaded with `next/font` in the root layout as `--font-body` / `--font-display`. Tamagui's `body` / `heading` fonts point at those variables. Use `fontFamily="heading"` for display text.
+- **Shared components:**
+  - `PrimaryButton`: the one main action per view.
+  - `CategoryTag`: tone `brand` or `neutral`.
+  - `ClubBadge`
+  - `NewsCard`: takes `category` and `date`, with `orientation` `horizontal`, `vertical` or `lead`. Get the props from `newsCardMeta(item)` in `lib/format.ts`.
+- **Shapes:** corners are `rounded="sm"` (4 px) on cards, images and buttons, and `xs` on tags. `full` only for avatars and dots. No shadows on cards; hover darkens the border and underlines the title (`.sg-card-title` inside `.sg-link`).
+- **Avoid template tells:**
+  - meta strings joined with `·`
+  - all-caps labels
+  - arrows appended to link text
+  - identical cards for everything (use lists with dividers where content is a list)
+- **The menu** renders inside `<Theme name="dark" forceClassName>` on a `club-black` fill. Without `forceClassName`, dark-mode browsers get a hydration mismatch, because the server renders the root as light.
+- Text links in content use the `.sg-text-link` class (globals.css).
+
 ## Tamagui 3 / v6 preset style grammar
 
 This differs from most Tamagui examples online. The type checker does not catch everything, so check the dev-server log for `[tamagui]` warnings.
@@ -87,7 +110,7 @@ This differs from most Tamagui examples online. The type checker does not catch 
 - For scrollable areas, use `overflowY="auto"` with `overflowX="hidden"`. `overflow="scroll"` always shows both scrollbars.
 - `flex={1}` gives a 0 basis. In a container that switches to a column (e.g. `flexDirection="row max-sm:column"`), it collapses the child's height, so use `grow={1} shrink={1}` instead.
 - Modals: use Tamagui `Dialog` (portal, focus trap, Escape). Focus callbacks such as `onCloseAutoFocus` receive a details object with `cancel()`, not a DOM event with `preventDefault()`. See `packages/ui/src/NewsGallery/`.
-- Tamagui's reset CSS removes the outline from `button`. `apps/web/src/app/globals.css` restores it with `:focus-visible`. The reset also applies `all: unset` to native `input`s, so a native checkbox needs `appearance: auto` (see `LoginForm.module.css`).
+- Tamagui's reset CSS removes the outline from `button`. `apps/web/src/app/globals.css` restores it with `:focus-visible`. The reset also applies `all: unset` to native `input`s, so a native checkbox needs `appearance: auto` (see `LoginForm.module.css`), and a native `li` becomes inline: set `display: block` before giving it a border (see `HomeView.module.css`).
 - `Button` accepts `type="submit"` for forms. Native form fields (`Input`, `Label htmlFor`) work with Server Actions.
 - Token values have no `$`: `p="4"`, `gap="2"`, `bg="background"`, `borderColor="border-color"`, `color="color-10"`, `fontSize="2xl"`, `rounded="lg"`. Palette colors look like `red-600`.
 - Media queries and pseudo states are inline value clauses: `flexDirection="row max-md:column"`, `color="gray hover:blue"`. The old `$sm={{…}}`, `hoverStyle` and `pressStyle` props are removed.

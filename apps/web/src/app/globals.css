@@ -6,7 +6,7 @@ body {
 }
 
 body {
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
 /* Router links that wrap Tamagui content (cards, menu items). */
@@ -31,4 +31,40 @@ main h1[tabindex='-1']:focus {
 button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+/* Cards wrapped in a link: the title underlines on hover (no lift or shadow). */
+.sg-link:hover .sg-card-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Inline text links inside content. */
+.sg-text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.sg-text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.sg-text-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Text inputs: a clear 2px outline in the text colour on keyboard focus. */
+input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+::selection {
+  background: #ffe41c;
+  color: #000000;
 }

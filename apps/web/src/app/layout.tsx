@@ -1,6 +1,6 @@
 import { getTeam } from '@sportgment/backend'
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Barlow, Barlow_Condensed } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
 import { AppShell } from '@/components/AppShell'
@@ -9,14 +9,18 @@ import { UserMenuSkeleton } from '@/components/UserMenuSkeleton'
 import { APP_NAME } from '@/lib/app'
 import { TamaguiProviders } from './TamaguiProviders'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+// Club type: Barlow for text, Barlow Condensed for headlines, dates and shirt numbers.
+// Tamagui's body/heading fonts read these variables (packages/ui tamagui.config.ts).
+const bodyFont = Barlow({
+  variable: '--font-body',
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+const displayFont = Barlow_Condensed({
+  variable: '--font-display',
+  subsets: ['latin', 'latin-ext'],
+  weight: ['600', '700', '800'],
 })
 
 export const metadata: Metadata = {
@@ -35,7 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${bodyFont.variable} ${displayFont.variable}`}
       suppressHydrationWarning
     >
       <body>
