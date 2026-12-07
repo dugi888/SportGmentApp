@@ -1,0 +1,1 @@
+export { NewsPostView } from './NewsPostView'

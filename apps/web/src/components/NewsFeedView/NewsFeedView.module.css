@@ -1,0 +1,20 @@
+/*
+ * Feed grid: as many columns of at least --card-min as the content area fits,
+ * capped at 3. Based on the container width (not the viewport), so it also
+ * reflows when the side menu opens or closes.
+ */
+.grid {
+  --card-min: 260px;
+  --gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(var(--card-min), calc((100% - 2 * var(--gap)) / 3)), 1fr)
+  );
+  gap: var(--gap);
+}
+
+/* Grid items stretch; the card inside fills the cell, so a row is equally tall. */
+.item {
+  height: 100%;
+}

@@ -1,6 +1,9 @@
+import { getTeam } from '@sportgment/backend'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
+import { AppShell } from '@/components/AppShell'
+import { APP_NAME } from '@/lib/app'
 import { TamaguiProviders } from './TamaguiProviders'
 
 const geistSans = Geist({
@@ -14,11 +17,18 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'SportGment',
+  title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
   description: 'Club hub for fans, players, coaches and staff.',
 }
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+async function loadClubName() {
+  'use cache'
+  const team = await getTeam()
+  return team.name
+}
+
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const clubName = await loadClubName()
   return (
     <html
       lang="en"
@@ -26,7 +36,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body>
-        <TamaguiProviders>{children}</TamaguiProviders>
+        <TamaguiProviders>
+          <AppShell clubName={clubName}>{children}</AppShell>
+        </TamaguiProviders>
       </body>
     </html>
   )

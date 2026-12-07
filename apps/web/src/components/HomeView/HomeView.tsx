@@ -1,7 +1,18 @@
 'use client'
 
 import type { NewsItem, Player, Team, Training } from '@sportgment/backend'
-import { H1, Paragraph, Section, SgCard as Card, SizableText, XStack, YStack } from '@sportgment/ui'
+import {
+  H1,
+  NewsCard,
+  Paragraph,
+  Section,
+  SgCard as Card,
+  SizableText,
+  XStack,
+  YStack,
+} from '@sportgment/ui'
+import Link from 'next/link'
+import { dateTimeFormat as dateFormat, newsMeta } from '@/lib/format'
 
 type HomeViewProps = {
   team: Team
@@ -10,11 +21,8 @@ type HomeViewProps = {
   players: Player[]
 }
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'UTC',
-})
+/** How many posts the home page previews. */
+const LATEST_NEWS_COUNT = 3
 
 const statusLabel: Record<Player['status'], string> = {
   available: 'Available',
@@ -24,14 +32,7 @@ const statusLabel: Record<Player['status'], string> = {
 
 export function HomeView({ team, news, trainings, players }: HomeViewProps) {
   return (
-    <YStack
-      render="main"
-      maxW={1100}
-      w="100%"
-      mx="auto"
-      p="6"
-      gap="8"
-    >
+    <YStack gap="8">
       <YStack gap="2">
         <H1 fontSize="4xl">{team.name}</H1>
         <Paragraph color="color-10">
@@ -42,17 +43,22 @@ export function HomeView({ team, news, trainings, players }: HomeViewProps) {
       <XStack gap="8" flexWrap="wrap" flexDirection="row max-md:column">
         <YStack flex={2} minW={300} gap="8">
           <Section title="Latest news">
-            {news.map((item) => (
-              <Card key={item.id} render="article">
-                <SizableText size="sm" color="color-10" textTransform="uppercase">
-                  {item.category.replace('-', ' ')} · {dateFormat.format(new Date(item.publishedAt))}
-                </SizableText>
-                <SizableText size="lg" fontWeight="600">
-                  {item.title}
-                </SizableText>
-                <Paragraph>{item.summary}</Paragraph>
-              </Card>
+            {news.slice(0, LATEST_NEWS_COUNT).map((item) => (
+              <Link key={item.id} href={`/news/${item.id}`} className="sg-link">
+                <NewsCard
+                  meta={newsMeta(item)}
+                  title={item.title}
+                  summary={item.summary}
+                  imageSrc={item.image?.src}
+                  titleTag="h3"
+                />
+              </Link>
             ))}
+            <Link href="/news" className="sg-link" style={{ alignSelf: 'flex-start' }}>
+              <SizableText fontWeight="600" color="color-10 hover:color">
+                All news →
+              </SizableText>
+            </Link>
           </Section>
         </YStack>
 

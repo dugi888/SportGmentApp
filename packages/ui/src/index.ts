@@ -1,4 +1,6 @@
 export * from 'tamagui'
 export { config } from './tamagui.config'
-export * from './Card'
+export * from './NewsCard'
+export * from './NewsGallery'
 export * from './Section'
+export * from './SgCard'

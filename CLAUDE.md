@@ -47,7 +47,17 @@ pnpm workspaces monorepo. Internal packages are linked with `workspace:*`, and p
 
 Workspace packages are TypeScript-source only (no build step). Turbopack transpiles them automatically.
 
-Data flow: Server Components (e.g. `apps/web/src/app/page.tsx`) call `@sportgment/backend` inside a `'use cache'` function and pass the results to Client Components in `apps/web/src/components/`. Route handlers in `src/app/api/*/route.ts` expose the same functions over HTTP. Under Cache Components, the `revalidate`, `dynamic` and `runtime` segment exports are not supported. Use `'use cache'` with `cacheLife` instead.
+Data flow: Server Components (e.g. `apps/web/src/app/page.tsx`) call `@sportgment/backend` inside a `'use cache'` function and pass the results to Client Components in `apps/web/src/components/`. Shared cached loaders live in `apps/web/src/lib/` (e.g. `news.ts`). Route handlers in `src/app/api/*/route.ts` expose the same functions over HTTP. `'use cache'` is not allowed directly in a route handler body, so call a cached helper instead. Under Cache Components, the `revalidate`, `dynamic` and `runtime` segment exports are not supported. Use `'use cache'` with `cacheLife` instead.
+
+Dynamic routes (`[id]`): Partial Prefetching expects `params` to be read inside `<Suspense>`, in a child component, with a fallback shaped like the content. Otherwise dev warns about instant navigation, even with `generateStaticParams`. See `apps/web/src/app/news/[id]/page.tsx`.
+
+Components: one folder per component, in both `apps/web/src/components/` and `packages/ui/src/`. A folder holds `Name/Name.tsx` plus `Name/index.ts` with a named re-export, so `Name.stories.tsx` and tests can sit next to it later. Import through the folder (`@/components/Name`, or `@sportgment/ui`, whose `src/index.ts` re-exports every folder). Shared components use Tamagui's `Image`, not `next/image`. Static assets live in `apps/web/public/` (news covers: `public/images/news/{id}.svg`).
+
+Layout: the root layout wraps every page in `AppShell` (`apps/web/src/components/`), which has a 30/70 sidebar and the page `<main>`. Pages render only their own content. Add menu entries in `SideNav.tsx`.
+- While the menu is open, the ✕ inside it closes it. While it's closed, ☰ plus `APP_NAME` (`src/lib/app.ts`) show at the top-left.
+- Opening and closing animate. Sizes, positions and transitions live in `AppShell/AppShell.module.css`, driven by `data-*` attributes, including the delayed `visibility` that keeps hidden links untabbable and the reduced-motion rule. Tamagui styles only the visuals inside.
+- Responsive layouts inside the content area should depend on the container's width, not the viewport, because the menu changes the available width. Use CSS grid `auto-fill` in a CSS Module, as in `NewsFeedView/NewsFeedView.module.css` (at most 3 columns, at least 260px each).
+- Tamagui wraps `Button` in a `display: contents` theme `<span>`, so in DOM code use `closest()` rather than `parentElement`. Wrap Tamagui content in `next/link` with `className="sg-link"`.
 
 Tamagui components need React context, so files that use them must be Client Components (`'use client'`). `apps/web/src/app/TamaguiProviders.tsx` wraps the app: it injects `config.getCSS()` during SSR via `useServerInsertedHTML` and handles light/dark through `@tamagui/next-theme`. It runs in runtime mode, with no Tamagui compiler.
 
@@ -57,7 +67,13 @@ Tamagui components need React context, so files that use them must be Client Com
 
 This differs from most Tamagui examples online. The type checker does not catch everything, so check the dev-server log for `[tamagui]` warnings.
 
-- Only shorthands are allowed: `p`, `px`, `m`, `mx`, `bg`, `rounded`, `w`, `h`, `maxW`, `minW`, `justify`, `items`, and others (full list in `@tamagui/config` `v6-base.d.ts`).
+- Only shorthands are allowed: `p`, `px`, `m`, `mx`, `bg`, `rounded`, `w`, `h`, `maxW`, `minW`, `justify`, `items`, and others (full list in `@tamagui/config` `v6-base.d.ts`). This includes positioning: `t`, `l`, `r`, `b`, `z`, `shrink`, `grow`, `self` (`top`, `zIndex` are type errors).
+- Theme color keys: `color-1`…`color-11`, `color`, `background`, `background-hover`, `border-color`, `border-color-hover`, `shadow-1`…`shadow-7`, `accent-background`.
+- `Button` takes `size="xs|sm|md|lg|xl"` and `variant="outlined|quiet"`. There is no `chromeless` prop.
+- For scrollable areas, use `overflowY="auto"` with `overflowX="hidden"`. `overflow="scroll"` always shows both scrollbars.
+- `flex={1}` gives a 0 basis. In a container that switches to a column (e.g. `flexDirection="row max-sm:column"`), it collapses the child's height, so use `grow={1} shrink={1}` instead.
+- Modals: use Tamagui `Dialog` (portal, focus trap, Escape). Focus callbacks such as `onCloseAutoFocus` receive a details object with `cancel()`, not a DOM event with `preventDefault()`. See `packages/ui/src/NewsGallery/`.
+- Tamagui's reset CSS removes the outline from `button`. `apps/web/src/app/globals.css` restores it with `:focus-visible`.
 - Token values have no `$`: `p="4"`, `gap="2"`, `bg="background"`, `borderColor="border-color"`, `color="color-10"`, `fontSize="2xl"`, `rounded="lg"`. Palette colors look like `red-600`.
 - Media queries and pseudo states are inline value clauses: `flexDirection="row max-md:column"`, `color="gray hover:blue"`. The old `$sm={{…}}`, `hoverStyle` and `pressStyle` props are removed.
 - To set the HTML element, use `render="main"` (the old `tag` prop is gone).

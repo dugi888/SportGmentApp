@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-n1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d91"/>
+      <stop offset="1" stop-color="#1e6fd9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg-n1)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2">
+    <line x1="-300" y1="0" x2="300" y2="675"/>
+    <line x1="-180" y1="0" x2="420" y2="675"/>
+    <line x1="-60" y1="0" x2="540" y2="675"/>
+    <line x1="60" y1="0" x2="660" y2="675"/>
+    <line x1="180" y1="0" x2="780" y2="675"/>
+    <line x1="300" y1="0" x2="900" y2="675"/>
+    <line x1="420" y1="0" x2="1020" y2="675"/>
+    <line x1="540" y1="0" x2="1140" y2="675"/>
+    <line x1="660" y1="0" x2="1260" y2="675"/>
+    <line x1="780" y1="0" x2="1380" y2="675"/>
+    <line x1="900" y1="0" x2="1500" y2="675"/>
+    <line x1="1020" y1="0" x2="1620" y2="675"/>
+  </g>
+  <circle cx="600" cy="337.5" r="190" fill="#ffffff"/>
+  <g fill="#1f2937">
+    <polygon points="600,272 662,317 638,390 562,390 538,317"/>
+    <polygon points="600,152 640,170 632,208 568,208 560,170"/>
+    <polygon points="762,262 778,302 750,330 722,290 735,250"/>
+    <polygon points="438,262 465,250 478,290 450,330 422,302"/>
+    <polygon points="700,470 668,500 630,486 650,450 690,440"/>
+    <polygon points="500,470 510,440 550,450 570,486 532,500"/>
+  </g>
+  <circle cx="600" cy="337.5" r="190" fill="none" stroke="#000000" stroke-opacity="0.15" stroke-width="6"/>
+</svg>

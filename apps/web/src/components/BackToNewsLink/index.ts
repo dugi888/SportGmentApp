@@ -1,0 +1,1 @@
+export { BackToNewsLink } from './BackToNewsLink'
