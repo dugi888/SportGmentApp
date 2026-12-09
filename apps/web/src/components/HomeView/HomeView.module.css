@@ -52,25 +52,14 @@
   gap: 48px;
 }
 
+/* A viewer who may not see trainings (a fan) gets the squad alone, full width. */
+.columns > :only-child {
+  grid-column: 1 / -1;
+}
+
 @container (max-width: 640px) {
   .news,
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-/* Lists with hairline dividers instead of cards. */
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.list > li {
-  /* Tamagui's reset applies `all: unset`, which makes li inline (no border on block content). */
-  display: block;
-}
-
-.list > li + li {
-  border-top: 1px solid var(--border-color);
 }

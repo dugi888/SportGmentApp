@@ -1,0 +1,76 @@
+.wrap {
+  min-width: 0;
+}
+
+/* The table keeps its shape and scrolls sideways when the content column is narrow. */
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.caption {
+  /* Visible caption is the page heading; keep this one for screen readers. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table thead th {
+  font-weight: 600;
+  color: var(--color-10);
+  white-space: nowrap;
+}
+
+.cellHead {
+  text-align: center !important;
+}
+
+.resource {
+  display: block;
+  font-weight: 600;
+}
+
+.covers {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--color-10);
+}
+
+.grant,
+.none {
+  text-align: center !important;
+  font-family: var(--font-display), 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.none {
+  color: var(--color-8);
+  font-weight: 600;
+}

@@ -1,34 +1,23 @@
 'use client'
 
 import { Button, ClubBadge, SizableText, XStack, YStack } from '@sportgment/ui'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-
-/** Menu entries. Add a line here when a new feature page exists. */
-const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/news', label: 'News' },
-] as const
-
-function isActive(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
-}
+import type { ReactNode } from 'react'
+import { NavLink, NavLinkContext } from '@/components/NavLink'
 
 type SideNavProps = {
   clubName: string
+  /** Entries anyone may open (lib/nav.ts), part of the prerendered shell. */
+  items: readonly { href: string; label: string }[]
+  /** Entries that depend on the signed-in user; streams in (MemberNav). */
+  memberSlot: ReactNode
   /** Closes the menu (✕ in the header, on every screen size). */
   onClose: () => void
   /** Called when a menu link is followed. */
   onNavigate: (href: string) => void
 }
 
-/**
- * The menu, rendered on the black panel with Tamagui's dark theme (AppShell).
- * The current page gets a yellow bar and yellow text: yellow on black is 16.4:1.
- */
-export function SideNav({ clubName, onClose, onNavigate }: SideNavProps) {
-  const pathname = usePathname()
-
+/** The menu, rendered on the black panel with Tamagui's dark theme (AppShell). */
+export function SideNav({ clubName, items, memberSlot, onClose, onNavigate }: SideNavProps) {
   return (
     <YStack gap="6" py="5" px="4">
       <XStack justify="space-between" items="center" gap="2" minH={40}>
@@ -50,38 +39,12 @@ export function SideNav({ clubName, onClose, onNavigate }: SideNavProps) {
       </XStack>
 
       <YStack render="nav" aria-label="Main" gap="1">
-        {navItems.map((item) => {
-          const active = isActive(pathname, item.href)
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="sg-link"
-              aria-current={active ? 'page' : undefined}
-              onClick={() => onNavigate(item.href)}
-            >
-              <XStack
-                pl="3"
-                pr="3"
-                py="2.5"
-                rounded="xs"
-                borderLeftWidth={4}
-                borderColor={active ? 'club-yellow' : 'transparent'}
-                bg={active ? 'color-2' : 'club-black hover:color-2'}
-              >
-                <SizableText
-                  fontFamily="heading"
-                  fontSize="xl"
-                  lineHeight="xl"
-                  fontWeight={active ? '700' : '600'}
-                  color={active ? 'club-yellow' : 'club-muted hover:white'}
-                >
-                  {item.label}
-                </SizableText>
-              </XStack>
-            </Link>
-          )
-        })}
+        <NavLinkContext value={onNavigate}>
+          {items.map((item) => (
+            <NavLink key={item.href} href={item.href} label={item.label} />
+          ))}
+          {memberSlot}
+        </NavLinkContext>
       </YStack>
     </YStack>
   )

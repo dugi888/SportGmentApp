@@ -1,3 +1,4 @@
+import { permissionsFor } from '@sportgment/backend'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { AccountSkeleton } from '@/components/AccountSkeleton'
@@ -16,6 +17,7 @@ export default function AccountPage() {
 }
 
 async function Account() {
+  // Every signed-in user may read their own account (`r` on users), so requireUser is enough.
   const user = await requireUser('/account')
-  return <AccountView user={user} />
+  return <AccountView user={user} permissions={permissionsFor(user)} />
 }

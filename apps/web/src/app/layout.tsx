@@ -4,9 +4,11 @@ import { Barlow, Barlow_Condensed } from 'next/font/google'
 import { Suspense } from 'react'
 import './globals.css'
 import { AppShell } from '@/components/AppShell'
+import { MemberNav } from '@/components/MemberNav'
 import { UserMenu } from '@/components/UserMenu'
 import { UserMenuSkeleton } from '@/components/UserMenuSkeleton'
 import { APP_NAME } from '@/lib/app'
+import { publicNavItems } from '@/lib/nav'
 import { TamaguiProviders } from './TamaguiProviders'
 
 // Club type: Barlow for text, Barlow Condensed for headlines, dates and shirt numbers.
@@ -46,6 +48,13 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <TamaguiProviders>
           <AppShell
             clubName={clubName}
+            navItems={publicNavItems}
+            memberNavSlot={
+              // Reads the session like the user menu: streams in, the rest of the menu is prerendered.
+              <Suspense fallback={null}>
+                <MemberNav />
+              </Suspense>
+            }
             userSlot={
               // Reads the session: only this slot is dynamic, the rest stays prerendered.
               <Suspense fallback={<UserMenuSkeleton />}>

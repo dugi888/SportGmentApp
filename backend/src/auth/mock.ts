@@ -111,8 +111,8 @@ function findUserByEmail(email: string): MockUser | undefined {
   return users.find((u) => u.email.toLowerCase() === normalized)
 }
 
-function toAuthUser({ id, email, displayName, roles }: MockUser): AuthUser {
-  return { id, email, displayName, roles: [...roles] as Role[] }
+function toAuthUser({ id, email, displayName, roles, teamIds }: MockUser): AuthUser {
+  return { id, email, displayName, roles: [...roles] as Role[], teamIds: [...teamIds] }
 }
 
 // --- API -------------------------------------------------------------------

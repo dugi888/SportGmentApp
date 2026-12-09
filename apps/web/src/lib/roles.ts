@@ -5,6 +5,7 @@ export const roleLabel: Record<Role, string> = {
   player: 'Player',
   coach: 'Coach',
   staff: 'Staff',
+  medical: 'Medical',
   admin: 'Admin',
 }
 
