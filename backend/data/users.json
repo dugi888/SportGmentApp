@@ -7,7 +7,7 @@
       "fan",
       "admin"
     ],
-    "teamIds": [],
+    "teamIds": ["sgfc"],
     "emailConfirmed": true,
     "passwordHash": "scrypt$16384$8$1$nVOjNv6NsLDhABFIJoYGxw==$hn2tOB0Y7yhRAEaQBgBarWHv0OAZ3Ou2i9mD52Lzm7rvi4VaPyIqiQ7IURA/qz+7UjwVgNOm8JMSg50jTL5Igg=="
   },

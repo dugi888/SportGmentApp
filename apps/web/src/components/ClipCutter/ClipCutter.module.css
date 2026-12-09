@@ -1,0 +1,165 @@
+/*
+ * Player on the left, save form on the right. Depends on the content area's width (the
+ * menu changes it), so the wrapper is a container and the grid switches inside it.
+ */
+.area {
+  container-type: inline-size;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@container (min-width: 900px) {
+  .workspace[data-form] {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+.player {
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+}
+
+.player:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  cursor: pointer;
+  background: #000;
+}
+
+/* Timeline: the native range input, with the clip's span and markers drawn behind it. */
+.timeline {
+  position: relative;
+  height: 28px;
+}
+
+.timeline input {
+  appearance: auto;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--color);
+  cursor: pointer;
+}
+
+.timeline input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* The marked span: a yellow fill with a black edge (yellow is never a thin line alone). */
+.selection {
+  position: absolute;
+  top: 6px;
+  height: 16px;
+  min-width: 2px;
+  background: #ffe41c;
+  border-block: 1px solid #000;
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 28px;
+  margin-left: -1px;
+  background: var(--color);
+  pointer-events: none;
+}
+
+.form {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 16px;
+  align-self: start;
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 32px 24px;
+  border: 2px dashed var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+}
+
+.drop[data-compact] {
+  padding: 12px 16px;
+}
+
+.drop:hover,
+.drop[data-dragging] {
+  border-color: var(--color-10);
+  background: var(--color-2);
+}
+
+.drop:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* The real file input stays in the tab order but is invisible; the label is the target. */
+.fileInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.select {
+  appearance: auto;
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--color);
+}
+
+.kbd {
+  font-family: inherit;
+  font-weight: 700;
+  padding: 0 6px;
+  border: 1px solid var(--border-color);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.touchNote {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .touchNote {
+    display: block;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -26,6 +26,8 @@ export const RESOURCES = [
   'injuries',
   'video-analyses',
   'analysis-comments',
+  'video-clips',
+  'clip-folders',
   'tactics',
   'users',
   'invitations',
@@ -47,6 +49,8 @@ export const OWNED_RESOURCES = [
   'injuries',
   'video-analyses',
   'analysis-comments',
+  'video-clips',
+  'clip-folders',
   'tactics',
   'users',
   'invitations',
@@ -81,6 +85,8 @@ export const PERMISSIONS: Matrix = {
   injuries: { guest: '-', fan: '-', player: 'cru', coach: 'cru', staff: 'cru', medical: 'CRU', admin: 'CRUD' },
   'video-analyses': { guest: '-', fan: '-', player: 'r', coach: 'CRUD', staff: 'CRUD', medical: '-', admin: 'CRUD' },
   'analysis-comments': { guest: '-', fan: '-', player: 'cRud', coach: 'cRuD', staff: 'cRuD', medical: '-', admin: 'CRUD' },
+  'video-clips': { guest: '-', fan: '-', player: 'r', coach: 'CRUD', staff: 'CRUD', medical: '-', admin: 'CRUD' },
+  'clip-folders': { guest: '-', fan: '-', player: 'r', coach: 'CRUD', staff: 'CRUD', medical: '-', admin: 'CRUD' },
   tactics: { guest: '-', fan: '-', player: 'R', coach: 'CRUD', staff: 'CRUD', medical: '-', admin: 'CRUD' },
   users: { guest: '-', fan: 'ru', player: 'ru', coach: 'ru', staff: 'CRUD', medical: 'ru', admin: 'CRUD' },
   invitations: { guest: '-', fan: '-', player: '-', coach: 'crud', staff: 'CRUD', medical: '-', admin: 'CRUD' },
@@ -113,6 +119,8 @@ export type PolicyRecords = {
   injuries: { personId: string; status?: InjuryStatus }
   'video-analyses': { teamId: string }
   'analysis-comments': { authorId: string; analysisId: string }
+  'video-clips': { teamId: string }
+  'clip-folders': { teamId: string }
   tactics: { authorId: string }
   users: { id: string; roles: readonly Role[] }
   invitations: { createdBy: string; roles: readonly Role[] }
@@ -149,6 +157,8 @@ const IS_OWN: { [R in OwnedResource]: (user: PolicyUser, record: PolicyRecords[R
   injuries: (user, r) => r.personId === user.id,
   'video-analyses': (user, r) => user.teamIds.includes(r.teamId),
   'analysis-comments': (user, r) => r.authorId === user.id,
+  'video-clips': (user, r) => user.teamIds.includes(r.teamId),
+  'clip-folders': (user, r) => user.teamIds.includes(r.teamId),
   tactics: (user, r) => r.authorId === user.id,
   users: (user, r) => r.id === user.id,
   invitations: (user, r) => r.createdBy === user.id,
@@ -203,6 +213,20 @@ const FIELDS: { [R in Resource]?: FieldLists } = {
     own: ['body'],
     any: ['body'],
   },
+  // A clip's team and source never change; moving it changes `folderId` (same team, rule 8).
+  'video-clips': {
+    create: [
+      'id', 'teamId', 'folderId', 'name', 'durationSeconds', 'width', 'height', 'sizeBytes', 'thumbnailBytes',
+      'sourceFileName', 'sourceStart', 'sourceEnd', 'createdBy', 'createdAt',
+    ],
+    own: [],
+    any: ['name', 'folderId'],
+  },
+  'clip-folders': {
+    create: ['id', 'teamId', 'parentId', 'name', 'createdBy', 'createdAt'],
+    own: [],
+    any: ['name', 'parentId'],
+  },
   users: {
     create: ['id', 'email', 'displayName', 'roles', 'teamIds'],
     own: ['displayName'], // rule 2: never your own roles
@@ -216,6 +240,17 @@ const FIELDS: { [R in Resource]?: FieldLists } = {
 }
 
 // --- 2b. rules -------------------------------------------------------------------
+
+/**
+ * Rule 8: clips and clip folders stay inside their team. Every action, even with an
+ * uppercase grant, needs the user to be in the record's team. (That the clip's folder
+ * belongs to the same team is checked by the clip store, which has the folder.)
+ */
+function sameTeam(user: PolicyUser | null, target: Target<'video-clips' | 'clip-folders'>): boolean {
+  if (!user) return false
+  const record = target.action === 'create' ? target.candidate : target.record
+  return user.teamIds.includes(record.teamId)
+}
 
 /** Roles each role may give or take away on user accounts (rule 1). */
 const ASSIGNABLE: Partial<Record<Role, readonly Role[]>> = {
@@ -286,6 +321,9 @@ const RULES: { [R in Resource]?: Rule<R> } = {
   'analysis-comments': (user, target) =>
     // Rule 7: comments follow their analysis.
     can(user, 'video-analyses', { action: 'read', record: target.parent }),
+
+  'video-clips': (user, target) => sameTeam(user, target),
+  'clip-folders': (user, target) => sameTeam(user, target),
 }
 
 // --- checks ----------------------------------------------------------------------

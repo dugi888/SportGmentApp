@@ -12,6 +12,7 @@ export type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Home', permission: { action: 'read', resource: 'club' } },
   { href: '/news', label: 'News', permission: { action: 'read', resource: 'news' } },
+  { href: '/clips', label: 'Video clips', permission: { action: 'read', resource: 'video-clips' } },
   {
     href: '/admin/permissions',
     label: 'Permissions',

@@ -13,6 +13,8 @@ export const resourceInfo: Record<Resource, { label: string; covers: string }> =
   injuries: { label: 'Injuries', covers: 'Injury reports, treatment and recovery' },
   'video-analyses': { label: 'Video analyses', covers: 'Match analyses, clips and annotations' },
   'analysis-comments': { label: 'Analysis comments', covers: 'Comments on an analysis' },
+  'video-clips': { label: 'Video clips', covers: 'Short clips of match actions' },
+  'clip-folders': { label: 'Clip folders', covers: 'The folders clips are sorted into' },
   tactics: { label: 'Tactics', covers: 'Tactic boards and formations' },
   users: { label: 'Users', covers: 'User accounts and their roles' },
   invitations: { label: 'Invitations', covers: 'Invitation codes that give a role' },

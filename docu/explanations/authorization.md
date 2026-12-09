@@ -55,6 +55,8 @@ and delete your own. `-` = no access.
 | `injuries`          | injury reports, treatment and recovery (medical)                   | -     | -   | cru    | cru   | cru   | CRU     | CRUD  |
 | `video-analyses`    | match analyses, clips and annotations                              | -     | -   | r      | CRUD  | CRUD  | -       | CRUD  |
 | `analysis-comments` | players' comments on an analysis                                   | -     | -   | cRud   | cRuD  | cRuD  | -       | CRUD  |
+| `video-clips`       | short clips of match actions, cut from a match video               | -     | -   | r      | CRUD  | CRUD  | -       | CRUD  |
+| `clip-folders`      | the folders the clips are sorted into                              | -     | -   | r      | CRUD  | CRUD  | -       | CRUD  |
 | `tactics`           | tactic boards and formations                                       | -     | -   | R      | CRUD  | CRUD  | -       | CRUD  |
 | `users`             | user accounts and their roles                                      | -     | ru  | ru     | ru    | CRUD  | ru      | CRUD  |
 | `invitations`       | invitation codes that give a role                                  | -     | -   | -      | crud  | CRUD  | -       | CRUD  |
@@ -69,6 +71,8 @@ and delete your own. `-` = no access.
 | `injuries`          | you are the injured person     |
 | `video-analyses`    | it's for your team or category |
 | `analysis-comments` | you wrote it                   |
+| `video-clips`       | it's for your team             |
+| `clip-folders`      | it's for your team             |
 | `tactics`           | you made it                    |
 | `users`             | it's your own account          |
 | `invitations`       | you created the code           |
@@ -98,6 +102,10 @@ letters.
    player; only an admin can (`C`).
 7. **Comments follow their analysis.** You can read or write comments only on an analysis
    you're allowed to see. A player from another team sees neither.
+8. **Clips stay in their team.** Clips and clip folders belong to one team. Even with
+   `CRUD`, you can see and change only your team's clips and folders, and a clip can only
+   be filed in a folder of its own team. Moving a clip or folder to another team isn't
+   possible.
 
 ### Why the medical role
 

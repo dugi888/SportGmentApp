@@ -7,7 +7,8 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./permissions": "./src/permissions.ts"
+    "./permissions": "./src/permissions.ts",
+    "./clips": "./src/clips/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -18,5 +19,8 @@
     "@types/react": "^19.3.3",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.5"
   }
 }

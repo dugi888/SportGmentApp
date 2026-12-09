@@ -363,6 +363,47 @@ describe('video analyses and rule 7: comments', () => {
   })
 })
 
+describe('video clips and rule 8: clips stay in their team', () => {
+  const ourClip = { teamId: TEAM }
+  const theirClip = { teamId: 'youth' }
+  const newClip = (teamId: string) => ({
+    id: 'k1', teamId, folderId: 'f1', name: 'Press', durationSeconds: 12, width: 1920, height: 1080,
+    sizeBytes: 1000, sourceFileName: 'match.mp4', sourceStart: 10, sourceEnd: 22, createdBy: coach.id,
+    createdAt: '2026-12-09T18:00:00Z',
+  })
+  const clubAdmin = user('u-admin', ['admin'])
+
+  it('a player reads their team’s clips ✓, another team’s ✗, changes nothing', () => {
+    expect(can(player, 'video-clips', { action: 'read', record: ourClip })).toBe(true)
+    expect(can(player, 'video-clips', { action: 'read', record: theirClip })).toBe(false)
+    expect(can(player, 'video-clips', { action: 'create', candidate: newClip(TEAM) })).toBe(false)
+    expect(can(player, 'clip-folders', { action: 'update', record: ourClip, patch: { name: 'x' } })).toBe(false)
+  })
+
+  it('a coach creates a clip for their team ✓, for another team ✗ (despite CRUD)', () => {
+    expect(can(coach, 'video-clips', { action: 'create', candidate: newClip(TEAM) })).toBe(true)
+    expect(can(coach, 'video-clips', { action: 'create', candidate: newClip('youth') })).toBe(false)
+    expect(can(coach, 'video-clips', { action: 'read', record: theirClip })).toBe(false)
+    expect(can(staff, 'clip-folders', { action: 'delete', record: theirClip })).toBe(false)
+  })
+
+  it('a clip can be renamed and moved, never given another team or source', () => {
+    expect(can(coach, 'video-clips', { action: 'update', record: ourClip, patch: { name: 'x', folderId: 'f2' } })).toBe(
+      true,
+    )
+    expect(can(coach, 'video-clips', { action: 'update', record: ourClip, patch: { teamId: TEAM } })).toBe(false)
+    expect(can(coach, 'video-clips', { action: 'update', record: ourClip, patch: { sourceStart: 0 } })).toBe(false)
+  })
+
+  it('an admin needs a team too; medical and fans have no access', () => {
+    expect(can(admin, 'video-clips', { action: 'read', record: ourClip })).toBe(false)
+    expect(can(clubAdmin, 'video-clips', { action: 'delete', record: ourClip })).toBe(true)
+    expect(can(user('u-medic', ['medical']), 'video-clips', { action: 'read', record: ourClip })).toBe(false)
+    expect(can(fan, 'clip-folders', { action: 'read', record: ourClip })).toBe(false)
+    expect(can(guest, 'video-clips', { action: 'read', record: ourClip })).toBe(false)
+  })
+})
+
 describe('every resource is in the matrix', () => {
   it('has a row per resource', () => {
     expect(Object.keys(PERMISSIONS).sort()).toEqual([...RESOURCES].sort() as Resource[])

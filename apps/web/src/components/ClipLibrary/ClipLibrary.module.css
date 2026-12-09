@@ -1,0 +1,104 @@
+/*
+ * Folders beside the clips when the content area is wide enough (it depends on the menu,
+ * so this is a container query on a wrapper, not a media query).
+ */
+.area {
+  container-type: inline-size;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+@container (min-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  }
+}
+
+.heading:focus {
+  outline: none;
+}
+
+/* Clip grid: as many columns of at least 220px as fit, at most 4. */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(220px, calc((100% - 3 * 20px) / 4)), 1fr));
+  gap: 24px 20px;
+}
+
+.grid li {
+  display: block;
+}
+
+.card {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.card:hover .cardText :global(.sg-card-title) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.panel {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 16px;
+  max-width: 520px;
+}
+
+.select {
+  appearance: auto;
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--color);
+}
+
+/* A link that looks like PrimaryButton: club-yellow fill, black text. */
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 4px;
+  background: #ffe41c;
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primaryLink:hover {
+  background: var(--club-yellow-press, #e6cd19);
+}
+
+.primaryLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

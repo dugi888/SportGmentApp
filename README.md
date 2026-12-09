@@ -11,6 +11,9 @@ This is also a learning project. I am building it to learn **AI-assisted enginee
 - **Absence reporting:** a player informs the coach and staff that they can't attend training, and why.
 - **Injury management:** a player reports an injury so the staff can manage recovery and treatment.
 - **Training management:** schedules and plans that make the next week easy to organize.
+- **Video clips** (built): coaches and staff open a match video on their computer, mark actions with
+  Space and save each as a short clip in folders; players of the team watch them. Only the clips are
+  uploaded, never the whole match.
 - **Video analysis:** coaches post match analysis and players comment.
 - **News feed:** articles, interviews and match reports.
 - **Match streaming:** a long-term goal.
@@ -74,7 +77,9 @@ Development stages: web app → CI/CD for web → mobile app → CI/CD for mobil
 Requirements: Node.js >= 20.9 (22 recommended), pnpm 10 (`corepack enable` picks up the version pinned in `package.json`).
 
 Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in the secrets (the file explains how to
-generate them). The app refuses to start without `AUTH_BACKEND` and `SESSION_SECRET`.
+generate them). The app refuses to start without `AUTH_BACKEND` and `SESSION_SECRET`, and without the clip
+storage settings: `CLIP_STORAGE=disk` with `CLIP_STORAGE_DIR` (an absolute path, e.g. this repo's
+`storage/clips`, which is gitignored) and `CLIP_UPLOAD_SECRET`, or `CLIP_STORAGE=none`.
 
 ```sh
 pnpm install
@@ -83,7 +88,7 @@ pnpm build         # production build
 pnpm start         # serve the production build
 pnpm lint
 pnpm typecheck
-pnpm test          # Vitest (backend: permission matrix and rules)
+pnpm test          # Vitest (backend: permission matrix and rules, clip storage)
 ```
 
 ### Docker
@@ -93,7 +98,9 @@ docker compose up web                      # dev server with hot reload on http:
 docker compose --profile prod up web-prod  # production image on http://localhost:3001
 ```
 
-Both services read `apps/web/.env.local` at runtime; it is never copied into an image.
+Both services read `apps/web/.env.local` at runtime; it is never copied into an image. Compose sets
+`CLIP_STORAGE_DIR` itself: the dev service keeps clips in the repo's `storage/clips` (bind mount), the
+production service in the named volume `clips`.
 
 ### Demo accounts (`AUTH_BACKEND=mock`, local use only)
 
@@ -113,6 +120,10 @@ in `backend/data/users.json`).
 | `unconfirmed@sportgment.test` | fan (email not confirmed: sign-in is refused) |
 
 Five wrong passwords lock an account for 5 minutes (in memory; a restart clears it).
+
+Video clips: the admin, staff, coach and captain accounts can cut clips (the admin is in the club team for
+this); the player and captain watch them; fan and medic have no access. Cutting needs a current Chrome or
+Edge on a computer.
 
 ## Branching
 

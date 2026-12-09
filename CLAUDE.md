@@ -89,6 +89,21 @@ Plan and decisions: `docu/plans/202612091525-authorization.md`. The matrix the u
 - **Menu:** entries live in `lib/nav.ts` with the permission their page needs. Public ones render in the shell; member ones stream in via `MemberNav`.
 - New role: add it to `ROLES`; the build fails until every matrix row has a cell for it.
 
+## Video clips
+
+Plan, spike results and decisions: `docu/plans/202612091703-video-clips.md`.
+
+- **Cutting happens in the browser:** `apps/web/src/workers/clip-cutter.ts` (Mediabunny, WebCodecs) in a Web Worker created with `new Worker(new URL(...), { type: 'module' })`. Clips are H.264 MP4, no audio, ≤ 1080p, `QUALITY_MEDIUM`. The match video is never uploaded.
+- **Queue** (`lib/clip-queue.ts`): a module-level store (`useSyncExternalStore`), one clip at a time, so it survives in-app navigation.
+- **Upload:** `POST /api/clips/prepare` (through the proxy) records a pending upload and returns a token. Then two raw `PUT`s go to `/api/clips/upload/{id}/thumbnail` and `/video`. Those routes are excluded from the proxy matcher (it buffers bodies), so `checkUpload` (`lib/clips.ts`) checks the token **and** the live session.
+- **Storage** (`backend/src/clips/`, imported as `@sportgment/backend/clips`, server only):
+  - `CLIP_STORAGE=disk|none` (required).
+  - `disk.ts`: `index.json` is the only thing that publishes a clip. Every change goes through `mutate()` under a lock file. Fault-injection tests are in `disk.test.ts`.
+  - Store errors are typed (`ClipError.status`); `clipErrorResponse` maps them to HTTP.
+- **Authorization:** `video-clips` and `clip-folders` rows plus rule 8 (team only, even with `CRUD`). The store also checks that a folder belongs to the clip's team.
+- Next.js strips `Content-Length` from Route Handler responses (`send-response.js`). Range responses still carry the size in `Content-Range`.
+- `mediabunny` is in `serverExternalPackages`. When bundled, each route got its own copy and Mediabunny warned that it was loaded twice.
+
 ## Design system (club palette)
 
 Plan and reasoning: `docu/plans/202612071833-design-ui.md`.

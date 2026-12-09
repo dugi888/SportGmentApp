@@ -28,7 +28,7 @@ import {
  */
 
 /** Path prefixes that need a signed-in user. */
-const PROTECTED_PREFIXES = ['/account', '/admin']
+const PROTECTED_PREFIXES = ['/account', '/admin', '/clips']
 
 const REFRESH_TIMEOUT_MS = 1500
 
@@ -108,7 +108,9 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except build assets, images and static files in public/.
-    '/((?!_next/static|_next/image|favicon.ico|images/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+    // Everything except build assets, images, static files in public/, and the clip
+    // upload routes: the proxy buffers request bodies (10 MB), and those check the token
+    // and the session themselves (docu/plans/202612091703-video-clips.md).
+    '/((?!_next/static|_next/image|favicon.ico|images/|api/clips/upload/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 }

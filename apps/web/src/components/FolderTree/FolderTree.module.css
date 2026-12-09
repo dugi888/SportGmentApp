@@ -1,0 +1,53 @@
+.tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tree li {
+  display: block;
+}
+
+.item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--color);
+  border-inline-start: 3px solid transparent;
+}
+
+.item:hover {
+  background: var(--color-2);
+}
+
+.item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+/* Selected: a yellow bar (a fill, not text) and bold black text. */
+.item[aria-current='true'] {
+  background: var(--color-3);
+  border-inline-start-color: #ffe41c;
+  font-weight: 700;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.count {
+  color: var(--color-10);
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}

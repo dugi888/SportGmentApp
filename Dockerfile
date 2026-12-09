@@ -38,6 +38,9 @@ RUN addgroup -S nodejs && adduser -S nextjs -G nodejs
 COPY --from=build --chown=nextjs:nodejs /app/apps/web/.next/standalone ./
 COPY --from=build --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
+# Clip storage: a named volume is mounted here (docker-compose.yml). Creating the
+# folder in the image makes the new volume owned by nextjs, so the app can write to it.
+RUN mkdir -p /app/storage/clips && chown -R nextjs:nodejs /app/storage
 USER nextjs
 EXPOSE 3000
 CMD ["node", "apps/web/server.js"]

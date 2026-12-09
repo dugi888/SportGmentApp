@@ -1,0 +1,5 @@
+.skeleton {
+  height: 480px;
+  border-radius: 4px;
+  background: var(--color-2);
+}
