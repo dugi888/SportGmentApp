@@ -2,7 +2,7 @@
 
 SportGment is a cross-platform app (web and mobile) for a sports club. For fans, it is the place for the classic club information: news, interviews, match reports, the squad and the schedule. Underneath, it is a central system for the people who run the team. Staff, coaches and players use it for game preparation, training planning, injury management and video analysis.
 
-The goal is to replace the scattered group chats, spreadsheets and phone calls a club normally runs on. A player who can't make training reports it in the app with a reason. An injured player informs the medical staff, who then track the recovery. Coaches publish next week's trainings, share video analysis of the last match, collect players' comments and check understanding with a short quiz.
+The goal is to replace the scattered group chats, spreadsheets and phone calls a club normally runs on. A player who can't make training reports it in the app with a reason. An injured player informs the medical staff, who then track the recovery. Coaches publish next week's trainings, share video analysis of the last match, and collect players' comments.
 
 This is also a learning project. I am building it to learn **AI-assisted engineering**: working with an AI coding agent (Claude Code) as a pair programmer. I write requirements and review results; the agents plan and implement, with other models (provided by Copilot) I review plans for features. The process matters as much as the product: written requirements, a plan before every feature, small reviewable changes and keeping the agent's instructions (`CLAUDE.md`) up to date.
 
@@ -11,7 +11,7 @@ This is also a learning project. I am building it to learn **AI-assisted enginee
 - **Absence reporting:** a player informs the coach and staff that they can't attend training, and why.
 - **Injury management:** a player reports an injury so the staff can manage recovery and treatment.
 - **Training management:** schedules and plans that make the next week easy to organize.
-- **Video analysis:** coaches post match analysis, players comment, and a short quiz checks the key points.
+- **Video analysis:** coaches post match analysis and players comment.
 - **News feed:** articles, interviews and match reports.
 - **Match streaming:** a long-term goal.
 
@@ -58,6 +58,7 @@ docu/           Requirements (general.md, web.md, mobile.md), feature plans (doc
 Explanations of how individual features work, for readers of this repository:
 
 - [Authentication](docu/explanations/authentication.md): signing in, sessions, token refresh, roles and demo accounts
+- [Authorization](docu/explanations/authorization.md): what each role may do (permission matrix), the rules on top of it and where it's checked
 
 ## Development workflow
 
@@ -82,6 +83,7 @@ pnpm build         # production build
 pnpm start         # serve the production build
 pnpm lint
 pnpm typecheck
+pnpm test          # Vitest (backend: permission matrix and rules)
 ```
 
 ### Docker
@@ -106,6 +108,7 @@ in `backend/data/users.json`).
 | `coach@sportgment.test` | fan, coach |
 | `player@sportgment.test` | fan, player |
 | `captain@sportgment.test` | fan, player, staff |
+| `medic@sportgment.test` | fan, medical |
 | `fan@sportgment.test` | fan |
 | `unconfirmed@sportgment.test` | fan (email not confirmed: sign-in is refused) |
 

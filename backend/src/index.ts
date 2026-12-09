@@ -53,3 +53,6 @@ export {
   refresh,
 } from './auth'
 export type { AuthBackend, AuthBackendKind } from './auth'
+
+/** Authorization policy (also importable alone as `@sportgment/backend/permissions`). */
+export * from './permissions'

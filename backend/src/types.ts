@@ -55,6 +55,8 @@ export type Training = {
   /** ISO 8601 date-time */
   startsAt: string
   durationMinutes: number
+  /** User ids of the people taking part. A player reads only these trainings (lowercase `r`). */
+  participantIds: string[]
 }
 
 // ---------------------------------------------------------------------------
@@ -63,7 +65,7 @@ export type Training = {
 // ---------------------------------------------------------------------------
 
 /** Every role in one place: a new role is one more entry here. */
-export const ROLES = ['fan', 'player', 'coach', 'staff', 'admin'] as const
+export const ROLES = ['fan', 'player', 'coach', 'staff', 'medical', 'admin'] as const
 export type Role = (typeof ROLES)[number]
 
 export type LoginRequest = {
@@ -97,4 +99,6 @@ export type AuthUser = {
   displayName: string
   /** One or more roles; every account has at least `fan`. */
   roles: Role[]
+  /** Teams or categories the user belongs to (video analyses are visible per team). */
+  teamIds: string[]
 }

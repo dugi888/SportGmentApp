@@ -28,7 +28,7 @@ import {
  */
 
 /** Path prefixes that need a signed-in user. */
-const PROTECTED_PREFIXES = ['/account']
+const PROTECTED_PREFIXES = ['/account', '/admin']
 
 const REFRESH_TIMEOUT_MS = 1500
 

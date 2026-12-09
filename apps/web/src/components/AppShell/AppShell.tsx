@@ -37,6 +37,10 @@ function focusPageHeading() {
 
 type AppShellProps = {
   clubName: string
+  /** Menu entries anyone may open (lib/nav.ts). */
+  navItems: readonly { href: string; label: string }[]
+  /** Menu entries that depend on the signed-in user (streams in, see layout). */
+  memberNavSlot: ReactNode
   /** Right side of the top bar: "Sign in" or the user's menu (streams in, see layout). */
   userSlot: ReactNode
   children: ReactNode
@@ -51,7 +55,7 @@ type AppShellProps = {
  * from CSS and the default state, so it matches the server HTML; the state is
  * deliberately not persisted (see the plan).
  */
-export function AppShell({ clubName, userSlot, children }: AppShellProps) {
+export function AppShell({ clubName, navItems, memberNavSlot, userSlot, children }: AppShellProps) {
   // `false` on the server and during hydration, then the real value.
   const isDrawer = useSyncExternalStore(
     subscribeDrawerQuery,
@@ -159,6 +163,8 @@ export function AppShell({ clubName, userSlot, children }: AppShellProps) {
             <YStack minH="100%" bg="club-black" borderRightWidth={1} borderColor="border-color">
               <SideNav
                 clubName={clubName}
+                items={navItems}
+                memberSlot={memberNavSlot}
                 onClose={() => closeMenu()}
                 onNavigate={(href) => {
                   if (drawerOpen) closeMenu({ to: 'heading', href })
